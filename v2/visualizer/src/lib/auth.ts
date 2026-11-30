@@ -73,14 +73,14 @@ export async function relinkMemberByEmail(
   newAuthUserId: string,
   email: string,
   client: SupabaseClient = supabase
-): Promise<MemberLink[]> {
+): Promise<{ data: MemberLink[]; error: string | null }> {
   const { data, error } = await client
     .from('member_links')
     .update({ auth_user_id: newAuthUserId })
     .eq('email', email)
     .select();
-  if (error || !data) return [];
-  return data as MemberLink[];
+  if (error) return { data: [], error: error.message };
+  return { data: (data ?? []) as MemberLink[], error: null };
 }
 
 /**

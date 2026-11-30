@@ -134,7 +134,12 @@
     }
 
     if (accountEmail) {
-      const relinked = await relinkMemberByEmail(authUserId, accountEmail, supabaseFirebase);
+      const { data: relinked, error: relinkError } = await relinkMemberByEmail(authUserId, accountEmail, supabaseFirebase);
+      if (relinkError) {
+        stage = 'error';
+        errorMessage = `Couldn't check your existing account: ${relinkError}`;
+        return;
+      }
       if (relinked.length > 0) {
         const primaryLink = relinked.find(l => l.is_primary) ?? relinked[0];
         existingUsername = primaryLink.username;
