@@ -482,11 +482,30 @@
   }
 
   let mobileMenuOpen = $state(false);
+  // Which dropdown nav item (keyed by its label) is open, desktop only. A
+  // single key instead of one flag per item so adding more dropdowns
+  // doesn't need a new state var each time.
+  let openNavMenu = $state<string | null>(null);
 
-  const navLinks = [
+  type NavChild = { href: string; label: string; external?: boolean };
+  type NavLink = { href: string; label: string; external?: boolean; children?: NavChild[] };
+  const navLinks: NavLink[] = [
     { href: '/', label: 'Feed' },
-    { href: '/sessions', label: 'Quiz sessions' },
-    { href: '/decks', label: 'Live Sessions' },
+    {
+      href: '/sessions', label: 'Quiz sessions',
+      children: [
+        { href: '/sessions', label: 'All sessions' },
+        { href: '/qotd', label: 'QOTD' },
+      ],
+    },
+    {
+      href: '/decks', label: 'Live Sessions',
+      children: [
+        { href: '/decks', label: 'Live Sessions' },
+        { href: 'https://kvizzing-gauntlet.web.app/', label: 'Gauntlet', external: true },
+        { href: 'https://kvest-2026.web.app/index.html', label: 'KVest', external: true },
+      ],
+    },
     { href: '/duplicate-check', label: 'Check Duplicates' },
     { href: '/highlights', label: 'Highlights' },
   ];
@@ -665,16 +684,51 @@
         <!-- Desktop nav links (left) -->
         <div class="hidden sm:flex items-center gap-1 ml-4">
           {#each navLinks as link}
-            <a
-              href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noopener' : undefined}
-              class="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors {!link.external && isActive(link.href, $page.url.pathname)
-                ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
-                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700'}"
-            >
-              {link.label}{link.external ? ' ↗' : ''}
-            </a>
+            {#if link.children}
+              {@const childActive = link.children.some(c => !c.external && isActive(c.href, $page.url.pathname))}
+              {@const menuOpen = openNavMenu === link.label}
+              <div class="relative">
+                <button
+                  onclick={() => openNavMenu = menuOpen ? null : link.label}
+                  class="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors inline-flex items-center gap-1 {childActive
+                    ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700'}"
+                >
+                  {link.label}
+                  <svg class="w-3 h-3 transition-transform {menuOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {#if menuOpen}
+                  <!-- svelte-ignore a11y_click_events_have_key_events -->
+                  <div class="fixed inset-0 z-40" role="presentation" onclick={() => openNavMenu = null}></div>
+                  <div class="absolute left-0 top-full mt-1 z-50 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 py-1 w-44" role="menu">
+                    {#each link.children as child}
+                      <a
+                        href={child.href}
+                        target={child.external ? '_blank' : undefined}
+                        rel={child.external ? 'noopener' : undefined}
+                        onclick={() => openNavMenu = null}
+                        class="block px-3 py-2 rounded-lg text-sm font-medium transition-colors {!child.external && isActive(child.href, $page.url.pathname)
+                          ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
+                          : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
+                      >{child.label}{child.external ? ' ↗' : ''}</a>
+                    {/each}
+                  </div>
+                {/if}
+              </div>
+            {:else}
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener' : undefined}
+                class="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors {!link.external && isActive(link.href, $page.url.pathname)
+                  ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700'}"
+              >
+                {link.label}{link.external ? ' ↗' : ''}
+              </a>
+            {/if}
           {/each}
         </div>
 
@@ -929,17 +983,35 @@
     {#if mobileMenuOpen}
       <div class="sm:hidden border-t border-stone-200/80 dark:border-zinc-700/80 bg-white/[0.99] dark:bg-zinc-900/95 px-4 py-2">
         {#each navLinks as link}
-          <a
-            href={link.href}
-            target={link.external ? '_blank' : undefined}
-            rel={link.external ? 'noopener' : undefined}
-            class="block px-3 py-2 rounded-lg text-sm font-medium transition-colors {!link.external && isActive(link.href, $page.url.pathname)
-              ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
-              : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
-            onclick={() => mobileMenuOpen = false}
-          >
-            {link.label}{link.external ? ' ↗' : ''}
-          </a>
+          {#if link.children && link.href === '#'}
+            <!-- Group header with no page of its own — not a link, just a label above its children. -->
+            <div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">{link.label}</div>
+          {:else}
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener' : undefined}
+              class="block px-3 py-2 rounded-lg text-sm font-medium transition-colors {!link.external && isActive(link.href, $page.url.pathname)
+                ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
+                : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
+              onclick={() => mobileMenuOpen = false}
+            >
+              {link.label}{link.external ? ' ↗' : ''}
+            </a>
+          {/if}
+          {#if link.children}
+            {#each link.children as child}
+              <a
+                href={child.href}
+                target={child.external ? '_blank' : undefined}
+                rel={child.external ? 'noopener' : undefined}
+                class="block ml-4 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors {!child.external && isActive(child.href, $page.url.pathname)
+                  ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
+                  : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700'}"
+                onclick={() => mobileMenuOpen = false}
+              >{child.label}{child.external ? ' ↗' : ''}</a>
+            {/each}
+          {/if}
         {/each}
         <a
           href="/extraction-status/"
@@ -1049,7 +1121,7 @@
   <!-- Main layout -->
   <div class="flex-1 overflow-y-auto flex flex-col">
     <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
-      <div class="flex gap-6">
+      <div class="flex gap-6 items-start">
         <!-- Main content -->
         <main class="flex-1 min-w-0">
           <!-- Hero banner — / and /sessions -->
@@ -1169,7 +1241,9 @@
 
           {@render children()}
 
-          <!-- Calendar + side panels — mobile only (below content) -->
+          <!-- Calendar + side panels — mobile only (below content). QOTD gets
+               the full-width layout it asked for, no session calendar/list. -->
+          {#if $page.url.pathname !== '/qotd'}
           <div class="lg:hidden mt-6 space-y-4">
             {#if $page.url.pathname === '/review'}
               {@render reviewSidebar()}
@@ -1211,15 +1285,32 @@
                   </a>
                   <div class="divide-y divide-stone-100 dark:divide-zinc-700/80">
                     {#each sidebarSessions.slice(0, 8) as session}
-                      <a href="/session/{session.id}" class="relative overflow-hidden flex items-center gap-3 px-4 py-2.5 transition-colors group">
-                        <div class="session-bg absolute inset-0 bg-cover bg-center transition-opacity" style="background-image: url('{sessionBgUrl(session)}'); opacity: {SESSION_IMAGE_OPACITY.sidebar.default}"></div>
+                      <!-- Always a div, not an <a> - the host name below is a
+                           real <a href="/member/..."> and anchors can't nest. -->
+                      <!-- svelte-ignore a11y_click_events_have_key_events -->
+                      <!-- svelte-ignore a11y_no_static_element_interactions -->
+                      <div
+                        role="button"
+                        tabindex="0"
+                        onclick={(e) => { if (!(e.target as HTMLElement).closest('a,button,input')) goto(`/session/${session.id}`); }}
+                        onkeydown={(e) => { if (e.key === 'Enter' && !(e.target as HTMLElement).closest('a,button,input')) goto(`/session/${session.id}`); }}
+                        class="relative overflow-hidden flex items-center gap-3 px-4 py-2.5 transition-colors group cursor-pointer"
+                      >
+                        <div class="session-bg absolute inset-0 bg-cover bg-center transition-opacity" style="background-image: url('{sessionBgUrl(session)}'); background-size: 115%; opacity: {SESSION_IMAGE_OPACITY.sidebar.default}"></div>
                         <div class="absolute inset-0 bg-white/18 dark:bg-gray-900/18 pointer-events-none"></div>
                         <span class="relative text-[10px] font-semibold text-gray-800 dark:text-gray-200 flex-shrink-0 w-20">{ordinalDate(dateInTz(sidebarSessionTs.get(session.id) ?? session.date, tz.value))}</span>
                         <div class="relative min-w-0 flex-1 text-right">
                           <p class="text-xs font-semibold text-primary-800 dark:text-primary-100 line-clamp-2">{session.quiz_type === 'connect' ? `${session.quizmaster}'s Connect Quiz` : (session.theme ?? session.summary ?? `${session.quizmaster}'s Quiz`)}</p>
-                          <p class="text-xs text-gray-800 dark:text-gray-200 truncate">{session.quizmaster} · {session.question_count} questions</p>
+                          <p class="text-xs text-gray-800 dark:text-gray-200 truncate">
+                            {#if store.getMember(session.quizmaster)}
+                              <a href="/member/{encodeURIComponent(session.quizmaster)}" class="hover:underline hover:text-primary-700 dark:hover:text-primary-300">{session.quizmaster}</a>
+                            {:else}
+                              {session.quizmaster}
+                            {/if}
+                            · {session.question_count} questions
+                          </p>
                         </div>
-                      </a>
+                      </div>
                     {/each}
                   </div>
                   {#if sidebarSessions.length > 8}
@@ -1232,9 +1323,11 @@
             {/if}
             {/if}
           </div>
+          {/if}
         </main>
 
-        <!-- Calendar sidebar — desktop only -->
+        <!-- Calendar sidebar — desktop only. Skipped on QOTD so it gets the full width. -->
+        {#if $page.url.pathname !== '/qotd'}
         <aside class="hidden lg:block w-80 min-w-80 max-w-80 flex-shrink-0">
           <div class="sticky top-6 space-y-4">
             {#if $page.url.pathname === '/review'}
@@ -1294,15 +1387,22 @@
                     {/if}
                     <div class="divide-y divide-stone-100 dark:divide-zinc-700/80 max-h-[36rem] overflow-y-auto">
                       {#each sidebarSessions as session}
-                        <a
-                          href="/session/{session.id}"
-                          class="relative overflow-hidden flex items-center gap-3 px-4 py-2.5 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-colors group"
+                        <!-- Always a div, not an <a> - the host name below is a
+                             real <a href="/member/..."> and anchors can't nest. -->
+                        <!-- svelte-ignore a11y_click_events_have_key_events -->
+                        <!-- svelte-ignore a11y_no_static_element_interactions -->
+                        <div
+                          role="button"
+                          tabindex="0"
+                          onclick={(e) => { if (!(e.target as HTMLElement).closest('a,button,input')) goto(`/session/${session.id}`); }}
+                          onkeydown={(e) => { if (e.key === 'Enter' && !(e.target as HTMLElement).closest('a,button,input')) goto(`/session/${session.id}`); }}
+                          class="relative overflow-hidden flex items-center gap-3 px-4 py-2.5 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-colors group cursor-pointer"
                           onmouseenter={(e) => { const bg = e.currentTarget.querySelector('.session-bg') as HTMLElement | null; if (bg) bg.style.opacity = String(SESSION_IMAGE_OPACITY.sidebar.hover); }}
                           onmouseleave={(e) => { const bg = e.currentTarget.querySelector('.session-bg') as HTMLElement | null; if (bg) bg.style.opacity = String(SESSION_IMAGE_OPACITY.sidebar.default); }}
                         >
                           <div
                             class="session-bg absolute inset-0 bg-cover bg-center transition-opacity"
-                            style="background-image: url('{sessionBgUrl(session)}'); opacity: {SESSION_IMAGE_OPACITY.sidebar.default}"
+                            style="background-image: url('{sessionBgUrl(session)}'); background-size: 115%; opacity: {SESSION_IMAGE_OPACITY.sidebar.default}"
                           ></div>
                           <div class="absolute inset-0 bg-white/15 dark:bg-gray-900/15 group-hover:bg-white/85 dark:group-hover:bg-gray-900/85 transition-colors pointer-events-none"></div>
 
@@ -1311,9 +1411,16 @@
                             <p class="text-xs font-semibold text-primary-800 dark:text-primary-100 line-clamp-2 group-hover:text-primary-900 dark:group-hover:text-primary-100 transition-colors">
                               {session.quiz_type === 'connect' ? `${session.quizmaster}'s Connect Quiz` : (session.theme ?? session.summary ?? `${session.quizmaster}'s Quiz`)}
                             </p>
-                            <p class="text-xs text-gray-800 dark:text-gray-200 truncate group-hover:text-gray-900 dark:group-hover:text-white transition-colors">{session.quizmaster} · {session.question_count} questions</p>
+                            <p class="text-xs text-gray-800 dark:text-gray-200 truncate group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
+                              {#if store.getMember(session.quizmaster)}
+                                <a href="/member/{encodeURIComponent(session.quizmaster)}" class="hover:underline">{session.quizmaster}</a>
+                              {:else}
+                                {session.quizmaster}
+                              {/if}
+                              · {session.question_count} questions
+                            </p>
                           </div>
-                        </a>
+                        </div>
                       {/each}
                     </div>
                   </div>
@@ -1323,6 +1430,7 @@
             {/if}
           </div>
         </aside>
+        {/if}
       </div>
     </div>
 
