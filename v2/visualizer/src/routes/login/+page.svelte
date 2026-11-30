@@ -2,14 +2,27 @@
   import { getContext, onMount } from 'svelte';
   import type { QuestionStore } from '$lib/stores/questionStore';
   import { supabase } from '$lib/supabase';
+  import { supabaseFirebase } from '$lib/supabaseFirebase';
+  import { firebaseAuth } from '$lib/firebase';
+  import { signOut as firebaseSignOut } from 'firebase/auth';
+  import { beginSharedLogin, consumeSharedLoginHandoff } from '$lib/sharedLogin';
   import {
     signInWithGoogle, signUpWithEmail, signInWithEmail, signOut,
-    getMemberLinks, linkMembers, getClaimedUsernames, unlinkAllMembers,
+    getMemberLinks, linkMembers, getClaimedUsernames, unlinkAllMembers, relinkMemberByEmail,
   } from '$lib/auth';
   import { suggestMembers } from '$lib/utils/nameMatch';
 
   const store = getContext<QuestionStore>('store');
   const allMembers = store.getMembers().slice().sort((a, b) => a.display_name.localeCompare(b.display_name));
+
+  // Shared Gauntlet login, behind a flag until it's tested end to end.
+  // Turn on for this browser only: visit /login?shared=1 once.
+  const useSharedLogin = typeof window !== 'undefined' && (() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('shared') === '1') localStorage.setItem('kvizzing_shared_login', '1');
+    if (params.get('shared') === '0') localStorage.removeItem('kvizzing_shared_login');
+    return localStorage.getItem('kvizzing_shared_login') === '1';
+  })();
 
   type Stage = 'loading' | 'signed_out' | 'already_linked' | 'picking_member' | 'linked' | 'error';
   let stage = $state<Stage>('loading');
@@ -62,6 +75,8 @@
       return;
     }
 
+    if (useSharedLogin) { await refreshFirebase(); return; }
+
     const { data, error } = await supabase.auth.getSession();
     if (error) { stage = 'error'; errorMessage = error.message; return; }
     const session = data.session;
@@ -83,10 +98,59 @@
     stage = 'picking_member';
   }
 
+  /** The shared-login path: handle an arriving handoff, otherwise redirect out if not signed in. */
+  async function refreshFirebase() {
+    if (window.location.hash.startsWith('#customToken=')) {
+      const result = await consumeSharedLoginHandoff();
+      if (result.status === 'state_mismatch') {
+        stage = 'error';
+        errorMessage = "That sign-in link looks stale or doesn't match this browser. Try signing in again.";
+        return;
+      }
+      if (result.status === 'sign_in_failed') {
+        stage = 'error';
+        errorMessage = `Sign-in link expired or was already used: ${result.message}`;
+        return;
+      }
+    }
+
+    // Firebase restores a persisted session asynchronously; currentUser can
+    // read null for a moment even when someone's already signed in. Wait for
+    // the real answer before deciding to redirect out.
+    await firebaseAuth.authStateReady();
+    const user = firebaseAuth.currentUser;
+    if (!user) { beginSharedLogin('/login'); return; } // redirects away; nothing left to render
+
+    authUserId = user.uid;
+    accountEmail = user.email ?? '';
+    accountName = user.displayName ?? '';
+
+    const links = await getMemberLinks(authUserId, supabaseFirebase);
+    if (links.length > 0) {
+      const primaryLink = links.find(l => l.is_primary) ?? links[0];
+      existingUsername = primaryLink.username;
+      stage = 'already_linked';
+      return;
+    }
+
+    if (accountEmail) {
+      const relinked = await relinkMemberByEmail(authUserId, accountEmail, supabaseFirebase);
+      if (relinked.length > 0) {
+        const primaryLink = relinked.find(l => l.is_primary) ?? relinked[0];
+        existingUsername = primaryLink.username;
+        stage = 'already_linked';
+        return;
+      }
+    }
+
+    claimedUsernames = await getClaimedUsernames(supabaseFirebase);
+    stage = 'picking_member';
+  }
+
   async function unlinkAndRepick() {
     if (!authUserId) return;
     unlinking = true;
-    const { data, error } = await unlinkAllMembers(authUserId);
+    const { data, error } = await unlinkAllMembers(authUserId, useSharedLogin ? supabaseFirebase : supabase);
     unlinking = false;
     if (error) { stage = 'error'; errorMessage = error.message; return; }
     if (!data || data.length === 0) {
@@ -142,12 +206,13 @@
     if (selected.size === 0 || !primary || !authUserId) return;
     if (isPreview) { applyIdentity(primary); return; }
     saving = true;
-    const { error } = await linkMembers(authUserId, [...selected], primary, accountEmail || null);
+    const client = useSharedLogin ? supabaseFirebase : supabase;
+    const { error } = await linkMembers(authUserId, [...selected], primary, accountEmail || null, client);
     saving = false;
     if (error) {
       if (error.code === '23505') {
         errorMessage = 'Someone just claimed one of those names, recheck your picks.';
-        claimedUsernames = await getClaimedUsernames();
+        claimedUsernames = await getClaimedUsernames(client);
         selected = new Set([...selected].filter(u => !claimedUsernames.has(u)));
         if (!selected.has(primary)) primary = [...selected][0] ?? '';
       } else {
@@ -159,6 +224,7 @@
   }
 
   async function onGoogleClick() {
+    if (useSharedLogin) { beginSharedLogin('/login'); return; }
     errorMessage = '';
     const { error } = await signInWithGoogle('/login');
     if (error) { stage = 'error'; errorMessage = error.message; }
@@ -182,7 +248,8 @@
   }
 
   async function switchAccount() {
-    await signOut();
+    if (useSharedLogin) { await firebaseSignOut(firebaseAuth); }
+    else { await signOut(); }
     localStorage.removeItem('kvizzing_google_linked');
     stage = 'signed_out';
   }
@@ -212,6 +279,19 @@
         </svg>
         Checking session…
       </div>
+
+    {:else if stage === 'signed_out' && useSharedLogin}
+      <p class="text-sm text-gray-700 dark:text-gray-300 mb-4">
+        Sign in once, use it on both the archive and the Gauntlet site.
+      </p>
+      <button
+        onclick={() => beginSharedLogin('/login')}
+        class="w-full py-2.5 rounded-lg text-sm font-medium text-white bg-primary-500 hover:bg-primary-600 transition-colors"
+      >Continue to sign in</button>
+      {#if errorMessage}
+        <p class="mt-3 text-xs text-red-500">{errorMessage}</p>
+      {/if}
+      <p class="mt-4 text-[11px] text-gray-400 text-center">Takes you to the Gauntlet site's sign-in, then brings you right back.</p>
 
     {:else if stage === 'signed_out'}
       <button
