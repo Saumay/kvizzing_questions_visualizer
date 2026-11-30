@@ -116,33 +116,6 @@
     return cells;
   }
 
-  const calBounds = $derived.by(() => {
-    const dates = pastQotd.map(r => r.date).sort();
-    const today = new Date().toISOString().slice(0, 10);
-    return { earliest: dates.at(0) ?? today, latest: dates.at(-1) ?? today };
-  });
-  const [initCalYear, initCalMonth] = calBounds.latest.split('-').map(Number);
-  let calYear = $state(initCalYear);
-  let calMonth = $state(initCalMonth);
-
-  const canCalGoPrev = $derived.by(() => {
-    const [minY, minM] = calBounds.earliest.split('-').map(Number);
-    return calYear > minY || (calYear === minY && calMonth > minM);
-  });
-  const canCalGoNext = $derived.by(() => {
-    const [maxY, maxM] = calBounds.latest.split('-').map(Number);
-    return calYear < maxY || (calYear === maxY && calMonth < maxM);
-  });
-  function prevCalMonth() {
-    if (!canCalGoPrev) return;
-    if (calMonth === 1) { calYear--; calMonth = 12; } else calMonth--;
-  }
-  function nextCalMonth() {
-    if (!canCalGoNext) return;
-    if (calMonth === 12) { calYear++; calMonth = 1; } else calMonth++;
-  }
-  const calGrid = $derived(buildCalGrid(calYear, calMonth));
-
   // Routes to the questions asked that date, not the session page directly -
   // for deck-only placeholder rounds (no extracted questions yet) this
   // correctly shows an empty result, which reflects the real data state.
@@ -214,6 +187,40 @@
   function amSignedUpFor(date: string): boolean {
     return !!usernameCtx?.value && hostsFor(date).includes(usernameCtx.value);
   }
+
+  // Bounded by the earliest past round through whichever is later: the
+  // latest past round, or the end of the "Coming up" window above - so the
+  // calendar can always reach however far that window shows, even between
+  // rounds, and the two stay in sync automatically.
+  const calBounds = $derived.by(() => {
+    const roundDates = pastQotd.map(r => r.date).sort();
+    const latest = [roundDates.at(-1), upcomingDates.at(-1)]
+      .filter((d): d is string => !!d)
+      .sort()
+      .at(-1) ?? todayStr;
+    return { earliest: roundDates.at(0) ?? todayStr, latest };
+  });
+  const [initCalYear, initCalMonth] = calBounds.latest.split('-').map(Number);
+  let calYear = $state(initCalYear);
+  let calMonth = $state(initCalMonth);
+
+  const canCalGoPrev = $derived.by(() => {
+    const [minY, minM] = calBounds.earliest.split('-').map(Number);
+    return calYear > minY || (calYear === minY && calMonth > minM);
+  });
+  const canCalGoNext = $derived.by(() => {
+    const [maxY, maxM] = calBounds.latest.split('-').map(Number);
+    return calYear < maxY || (calYear === maxY && calMonth < maxM);
+  });
+  function prevCalMonth() {
+    if (!canCalGoPrev) return;
+    if (calMonth === 1) { calYear--; calMonth = 12; } else calMonth--;
+  }
+  function nextCalMonth() {
+    if (!canCalGoNext) return;
+    if (calMonth === 12) { calYear++; calMonth = 1; } else calMonth++;
+  }
+  const calGrid = $derived(buildCalGrid(calYear, calMonth));
 
   const nextHosts = $derived(hostsFor(nextDate));
   const nextSignedUp = $derived(amSignedUpFor(nextDate));
@@ -387,20 +394,33 @@
             {#each calGrid as cell}
               {@const round = qotdByDate.get(cell.dateStr)}
               {@const num = round ? qotdNumber(round.title) : null}
+              {@const isUpcoming = !round && upcomingDates.includes(cell.dateStr)}
+              {@const upcomingHosts = isUpcoming ? hostsFor(cell.dateStr) : []}
+              {@const upcomingNames = isUpcoming
+                ? (upcomingHosts.length > 0 ? upcomingHosts.map(h => h.split(' ')[0]).join(', ') : (defaultHost ? defaultHost.split(' ')[0] : 'Open'))
+                : null}
               <svelte:element
                 this={round ? 'a' : 'div'}
                 href={round ? qotdDateHref(round) : undefined}
-                title={round ? `${round.title}${round.host ? ' · Hosted by ' + round.host : ''}` : undefined}
+                title={round
+                  ? `${round.title}${round.host ? ' · Hosted by ' + round.host : ''}`
+                  : isUpcoming
+                    ? (upcomingHosts.length > 0 ? `Hosting: ${upcomingHosts.join(', ')}` : defaultHost ? `Defaults to ${defaultHost}` : 'No one signed up yet')
+                    : undefined}
                 class="flex flex-col items-center justify-center gap-0.5 min-h-[76px] rounded-lg text-sm transition-colors px-1 py-1.5
                   {!cell.inMonth ? 'opacity-20' : ''}
-                  {round ? 'bg-[#A8740F] text-white font-semibold hover:bg-[#8F620C] cursor-pointer' : 'text-[#8A8072] dark:text-[#A89D8A]'}"
+                  {round ? 'bg-[#A8740F] text-white font-semibold hover:bg-[#8F620C] cursor-pointer'
+                    : isUpcoming ? 'bg-[#A8740F]/15 border border-[#A8740F]/40 text-[#A8740F] font-semibold'
+                    : 'text-[#8A8072] dark:text-[#A89D8A]'}"
               >
-                <span class="text-xs {round ? 'text-white/80' : ''}">{cell.day}</span>
+                <span class="text-xs {round ? 'text-white/80' : isUpcoming ? 'text-[#A8740F]/70' : ''}">{cell.day}</span>
                 {#if round}
                   <span class="text-sm font-bold leading-none">{num ? `#${num}` : '?'}</span>
                   {#if round.host}
                     <span class="text-[10px] font-normal text-white/90 truncate max-w-full">{round.host}</span>
                   {/if}
+                {:else if isUpcoming}
+                  <span class="text-[10px] font-medium truncate max-w-full">{upcomingNames}</span>
                 {/if}
               </svelte:element>
             {/each}
