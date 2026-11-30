@@ -28,6 +28,9 @@
 		"vite": "^7.3.1",
 		"vitest": "^4.1.2"
 	},
+	"overrides": {
+		"jose": "^5"
+	},
 	"dependencies": {
 		"@huggingface/transformers": "^4.2.0",
 		"@supabase/supabase-js": "^2.101.1",
