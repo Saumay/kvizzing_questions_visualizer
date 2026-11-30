@@ -181,7 +181,6 @@
     return dates;
   });
   const nextDate = $derived(upcomingDates[0]);
-  const laterDates = $derived(upcomingDates.slice(1));
 
   function hostsFor(date: string): string[] { return signupsByDate.get(date) ?? []; }
   function amSignedUpFor(date: string): boolean {
@@ -319,38 +318,6 @@
       </div>
     </div>
 
-    <!-- Coming up — one click on a day signs you up (or cancels, if it's already you) -->
-    <div class="space-y-3">
-      <div class="flex items-baseline gap-2">
-        <h2 class="text-sm font-semibold text-[#8A8072] dark:text-[#A89D8A]">Coming up</h2>
-        <span class="text-xs text-[#A8974A] dark:text-[#C9B27B]">Click a day to sign up to host (or cancel if it's already you)</span>
-      </div>
-      <div class="grid grid-cols-7 gap-3">
-        {#each laterDates as date}
-          {@const hosts = hostsFor(date)}
-          {@const mine = amSignedUpFor(date)}
-          {@const names = hosts.length > 0 ? hosts.map(h => h.split(' ')[0]).join(', ') : (defaultHost ? defaultHost.split(' ')[0] : 'Open')}
-          <button
-            onclick={() => toggleSignup(date)}
-            title={hosts.length > 0 ? hosts.join(', ') : (defaultHost ? `Defaults to ${defaultHost}` : 'No one signed up yet')}
-            class="min-h-[84px] rounded-xl border flex flex-col items-center justify-center gap-0.5 px-1 py-2 text-center transition-all cursor-pointer
-              {mine ? 'border-[#A8740F] bg-[#A8740F] text-white shadow-sm hover:bg-[#8F620C] hover:shadow-md hover:-translate-y-0.5'
-                : hosts.length > 0 ? 'border-[#A8740F]/30 bg-[#A8740F]/5 hover:border-[#A8740F]/60 hover:bg-[#A8740F]/10 hover:shadow-md hover:-translate-y-0.5'
-                : 'border-[#E7E1D4] dark:border-[#3C3326] bg-white dark:bg-[#2B251D] hover:border-[#A8740F]/60 hover:bg-[#A8740F]/5 hover:shadow-md hover:-translate-y-0.5'}"
-          >
-            <span class="text-[10px] font-semibold uppercase tracking-wide {mine ? 'text-white/70' : 'text-[#8A8072] dark:text-[#A89D8A]'}">{weekdayAbbr(date)}</span>
-            <span class="flex items-baseline gap-1">
-              <span class="text-lg font-bold leading-none {mine ? '' : 'text-[#1D1B17] dark:text-[#F3EDE2]'}">{dayNum(date)}</span>
-              <span class="text-[10px] font-semibold {mine ? 'text-white/70' : 'text-[#8A8072] dark:text-[#A89D8A]'}">{monthAbbr(date)}</span>
-            </span>
-            <span class="text-[11px] font-medium truncate max-w-full
-              {mine ? 'text-white' : hosts.length > 0 ? 'text-[#A8740F]' : 'text-[#8A8072] dark:text-[#A89D8A]'}"
-            >{names}</span>
-          </button>
-        {/each}
-      </div>
-    </div>
-
     <div class="flex gap-1 bg-white dark:bg-[#2B251D] border border-[#E7E1D4] dark:border-[#3C3326] p-1 rounded-xl w-fit">
       {#each tabs as tab}
         <button
@@ -364,7 +331,10 @@
 
     {#if activeTab === 'history'}
     <div class="space-y-3">
-      <h2 class="text-sm font-semibold text-[#8A8072] dark:text-[#A89D8A]">Past rounds ({pastQotd.length})</h2>
+      <div class="flex items-baseline gap-2">
+        <h2 class="text-sm font-semibold text-[#8A8072] dark:text-[#A89D8A]">Past rounds ({pastQotd.length})</h2>
+        <span class="text-xs text-[#A8974A] dark:text-[#C9B27B]">Click an upcoming day to sign up to host (or cancel if it's already you)</span>
+      </div>
       {#if pastQotd.length === 0}
         <EmptyState message="No QOTD rounds yet" />
       {:else}
@@ -399,12 +369,15 @@
               {@const num = round ? qotdNumber(round.title) : null}
               {@const isUpcoming = !round && upcomingDates.includes(cell.dateStr)}
               {@const upcomingHosts = isUpcoming ? hostsFor(cell.dateStr) : []}
+              {@const mine = isUpcoming && amSignedUpFor(cell.dateStr)}
               {@const upcomingNames = isUpcoming
                 ? (upcomingHosts.length > 0 ? upcomingHosts.map(h => h.split(' ')[0]).join(', ') : (defaultHost ? defaultHost.split(' ')[0] : 'Open'))
                 : null}
               <svelte:element
-                this={round ? 'a' : 'div'}
+                this={round ? 'a' : isUpcoming ? 'button' : 'div'}
                 href={round ? qotdDateHref(round) : undefined}
+                onclick={isUpcoming ? () => toggleSignup(cell.dateStr) : undefined}
+                role={isUpcoming ? 'button' : undefined}
                 title={round
                   ? `${round.title}${round.host ? ' · Hosted by ' + round.host : ''}`
                   : isUpcoming
@@ -413,17 +386,18 @@
                 class="flex flex-col items-center justify-center gap-0.5 min-h-[76px] rounded-lg text-sm transition-colors px-1 py-1.5
                   {!cell.inMonth ? 'opacity-20' : ''}
                   {round ? 'bg-[#A8740F] text-white font-semibold hover:bg-[#8F620C] cursor-pointer'
-                    : isUpcoming ? 'bg-[#A8740F]/15 border border-[#A8740F]/40 text-[#A8740F] font-semibold'
+                    : mine ? 'bg-[#A8740F] text-white font-semibold hover:bg-[#8F620C] cursor-pointer'
+                    : isUpcoming ? 'bg-[#A8740F]/15 border border-[#A8740F]/40 text-[#A8740F] font-semibold cursor-pointer hover:bg-[#A8740F]/25'
                     : 'text-[#8A8072] dark:text-[#A89D8A]'}"
               >
-                <span class="text-xs {round ? 'text-white/80' : isUpcoming ? 'text-[#A8740F]/70' : ''}">{cell.day}</span>
+                <span class="text-xs {round || mine ? 'text-white/80' : isUpcoming ? 'text-[#A8740F]/70' : ''}">{cell.day}</span>
                 {#if round}
                   <span class="text-sm font-bold leading-none">{num ? `#${num}` : '?'}</span>
                   {#if round.host}
                     <span class="text-[10px] font-normal text-white/90 truncate max-w-full">{round.host}</span>
                   {/if}
                 {:else if isUpcoming}
-                  <span class="text-[10px] font-medium truncate max-w-full">{upcomingNames}</span>
+                  <span class="text-[10px] font-medium truncate max-w-full {mine ? 'text-white' : ''}">{upcomingNames}</span>
                 {/if}
               </svelte:element>
             {/each}
