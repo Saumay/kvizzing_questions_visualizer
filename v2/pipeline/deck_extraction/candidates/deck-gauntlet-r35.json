@@ -1,0 +1,122 @@
+[
+ {
+  "question_text": "X and Y are two closely associated words, although their etymological histories are rather different.\nThere are several theories regarding the origin of X. One traces it to a Sanskrit word meaning 'dark-complexioned'. A related form also appears in medieval Chinese records. Another theory notes its similarities to a word meaning 'stranger' in a language of the region. Some scholars have also suggested that X shares a root with the name of an Indian state.\nThe word Y has a more straightforward traditional interpretation. It means 'free' or 'free people' in the local language, distinguishing them from historically enslaved people and serfs. Other interpretations associate it with 'people' or 'human beings'.\nGive X and Y (5+5).",
+  "answer_text": "X = Siam\nY = Thailand",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Food inflation was a major issue in the run-up to the Bihar Assembly elections of 2015. Prices of split pigeon peas, called 'X Dal' in northern India, skyrocketed following two successive poor monsoons. The staple had become unaffordable, especially for the rural poor. By mid-October 2015, prices had hit INR 200 per kg, and media outlets reported that many rural households in Bihar had stopped consuming the pulse altogether.\nSome Bihari voters devised an ingenious slogan to express their frustration over X dal prices. Exploiting a phonetic resemblance, they came up with an ironic twist on a well-known slogan from Narendra Modi's election campaign the previous year.\nIdentify X. What was this parody phrase/slogan that subsequently went viral? (4+6)",
+  "answer_text": "X = Arhar Dal\n'Arhar Modi, Arhar Modi', after 'Har Har Modi, Ghar Ghar Modi'",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Question 3 (clue is image-only on the slide; text not extractable).",
+  "answer_text": "Stephen Miller, current White House Chief of Staff",
+  "has_media": true,
+  "extraction_confidence": "medium"
+ },
+ {
+  "question_text": "1. In the first instance, X recalls, \"I saw him from the car window. I can't forget his menacing and, at the same time, seductive eyes.\"\n2. The second encounter took place in a church in Buenos Aires; Y, X said, had \"eyes of fire\" and it was only by \"clasping the Rosary and praying to the Virgin\" that he was able to escape.\n3. In their third and final encounter, X claims that Y actually spoke to him, and X was struck by \"the powerful raspiness of his voice\".\nThese are three experiences with Y that X recorded in his personal diaries, which he meticulously maintained until August 2024. Interestingly, X appears to have intended these stories to be taken literally, rather than as allegories or metaphors, as such accounts often are.\nThe diary was recently released in the form of a compendium titled \"The Private Diary of X\". It is unclear whether X consented to publication for a general readership, and some sections were removed due to \"confusing things about living persons\".\nGive X and Y (7+3).",
+  "answer_text": "X = Pope Francis\nY = The Devil (or Satan)",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Released in October 2001, X featured a silent, ostensibly nameless protagonist who remained so throughout its storyline. The makers were so preoccupied with the technical challenges of delivering a pioneering 3D experience that character development took a backseat. They also believed that a silent protagonist would allow the audience to identify more readily with the character.\nBy February 2003 however, intrepid internet sleuths had successfully unearthed the placeholder name Y that the makers had been using. The protagonist subsequently made a cameo appearance in a 2004 instalment of the same franchise, in which Catalina explicitly refers to him as Y.\nThe silent protagonist Y forms an amusing juxtaposition with a present-day namesake notorious for being verbose and long-winded.\nIdentify X and Y (5+5).",
+  "answer_text": "X = Grand Theft Auto III\nY = Claude",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "These maps depict two pioneering journeys, both of which were completed on the same day, February 18, 1911, on opposite sides of the world.\nWhat is being talked about? (10)",
+  "answer_text": "The world's first ever airmail flights. While the Allahabad-Naini journey was officially recognized, Fred Wiseman's effort was retroactively added to the record.",
+  "has_media": true,
+  "extraction_confidence": "medium"
+ },
+ {
+  "question_text": "'The Lessons of X' is the first chapter of the book The India Way by Y. In it, Y criticizes the insularity of Indian strategic thinking, as a result of which pivotal geopolitical events have simply passed India by.\nY chalks this up to the disinterest of Indian rulers in factoring global developments into domestic dynamics, preferring instead to focus on domestic issues and intrigues. He cites an iconic 1977 movie Z set in X, a stark portrait of the decadence of Indian leaders oblivious to the rise of the East India Company around them. Y argues that we are in an X-like moment today due to the rise of China in our backyard, and cautions us against the strategic complacency so effectively depicted in Z.\nIdentify the place X, the author Y, and the movie Z (4+2+4).",
+  "answer_text": "X = Awadh\nY = S. Jaishankar\nZ = Shatranj ke Khiladi",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Here is an iconic 2007 squad listed by retirement date (from professional cricket). Explain (10).",
+  "answer_text": "This is the India team roster from EA Cricket 07",
+  "has_media": true,
+  "extraction_confidence": "medium"
+ },
+ {
+  "question_text": "The poetic epithet X is believed to derive ultimately from a Proto-Indo-European word for 'white', a cognate of which survives in Latin. Though likely in use among Y's indigenous inhabitants, X entered the wider historical record through the writings of classical authors. The name has traditionally been associated with the distinctive white cliffs in Y's southern reaches. Variants of X also appear in medieval linguistic records of neighboring nations.\nTowards the end of the 18th century, this evocative sobriquet acquired distinctly negative connotations in political discourse, largely due to French propaganda, which employed X in denunciations of Y's allegedly opportunistic and self-serving European policy.\nToday, X remains in use both within Y and internationally, particularly in literary and historical works. If football is more your thing, you have seen X in the names of at least two well-known clubs.\nGive X and Y (7+3).",
+  "answer_text": "X = Albion\nY = Great Britain (will accept UK, England)",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Who concluded his Nobel Prize lecture on 2 June 1920 thus?\n\"It may be that this solution is not the final one. Nitrogen bacteria teach us that Nature, with her sophisticated forms of the chemistry of living matter, still understands and utilizes methods which we do not as yet know how to imitate. Let it suffice that in the meantime improved nitrogen fertilization of the soil brings new nutritive riches to mankind and that the chemical industry comes to the aid of the farmer who, in the good earth, changes stones into bread.\"",
+  "answer_text": "Fritz Haber, who developed the Haber Process for the synthesis of Ammonia from its constituent elements.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "The X national flag contains a distinctive set of motifs which may be regarded as 'localized' and 'mechanized' adaptations of a well-known emblem. While the designers retained the five-pointed star to symbolize 'international solidarity and progress', they sought to upgrade the rest.\nPer the X constitution, the catana symbolizes agricultural labor, used as it is across X for cutting and clearing vegetation. It also denotes revolutionary fervor, having been the weapon of choice early on in the X freedom struggle.\nThe Y is a more conventional symbol but also one that reflects the expansive industrialization ambitions of X's founders. Denoting production and machinery, it establishes a clear contrast to a much more famous manual implement.\nGive X and Y (7+3).",
+  "answer_text": "X = Angola\nY = Cogwheel/Gear, which replaced the Communist hammer and sickle",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In the wayang tradition of Y, X is a noble, almost superhero-like figure, celebrated for his physique and chiefly his ability to fly. In India, X is better known as a fearsome warrior with shape-shifting powers, with comparatively less emphasis on flight.\nIn the familiar Indian telling, X dies in battle, forcing an adversary to expend a powerful, single-use weapon. In one wayang version, however, the spirit of his maternal uncle, whom X had accidentally killed, foretells his impending death and promises that they will enter heaven together. X accepts his fate with equanimity, seeking only to inflict maximum damage upon the enemy.\nIn 1995, Y named its first indigenously developed passenger aircraft prototype after X. Describing this choice in Beyond Belief, V. S. Naipaul refers to the hero's \"muscles of iron and bones of steel,\" and observes that it was \"the ancient... asserting itself at the cutting edge of modern technology.\"\nIdentify X and Y (5+5).",
+  "answer_text": "X = Ghatotkatcha\nY = Indonesia",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Sonia Gandhi's much-awaited memoir Belonging: A Journey of Love was released in November 2026 to much fanfare. Given the author and nature of the work, it also became the subject of detailed and exhaustive analyses. One such analysis by author and translator Mahesh Dutt identified 39 correction points, including 27 factual errors. While the majority are simple timeline or attribution errors, one mix-up is particularly amusing and memorable.\nIn describing the official Indian delegation to President Nelson Mandela's historic inauguration in May 1994, the book claims that it was led by X, who is identified as the then President of India. In reality, it was Vice-President Y who led the group. The error also extends to the office attributed to X, since the actual President of India during this period was Z. The author evidently intended to refer to Y but inadvertently named X instead. X is actually a legendary literary figure. This misattribution is likely due to the close similarity of the two names X and Y, down to their first two initials.\nIdentify X, Y, and Z (3+3+4).",
+  "answer_text": "X = R.K. Narayan\nY = K.R. Narayanan\nZ = Shankar Dayal Sharma",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Other than a three-year stint in Europe, X spent virtually his entire life in New Haven, Connecticut. Incredibly, he laid much of the theoretical foundation of modern thermodynamics with virtually no experimentation of his own, deducing fundamental results well in advance of their experimental verification.\nIn a 1909 commentary, the historian of science Fielding H. Garrison observed that X's \"mathematical theory of chemical equilibrium was far in advance of any experimental procedure known or contemplated at the time of its publication.\"\nJames Clerk Maxwell was so impressed by X's geometrical treatment of phase equilibria that he personally constructed a three-dimensional model of the thermodynamic surface and sent a plaster cast of it to X as a token of his admiration. Albert Einstein would later describe X as \"the greatest mind in American history.\"\nIdentify X (10).",
+  "answer_text": "X = Josiah Willard (J.W.) Gibbs",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "The origins of the popular moniker X for Y have long been the subject of debate. A number of plausible anecdotes and urban legends have proliferated and endured. One explanation points to an obvious geographical feature, while others reject location entirely and emphasize the cultural quirks of Y's denizens and political class. Archival research by Barry Popik, later analyzed by David Wilton, has attempted to disentangle these theories, revealing a complicated picture:\n- 1850s: The phrase X was already being used, plausibly in reference to weather patterns influenced by Y's geography, although the oldest documented usage is clearly satirical.\n- 1860s-1870s: Regional rival newspapers, particularly in Cincinnati, popularized it as a double entendre to ridicule the boosterism and bombastic claims of Y's leaders.\n- 1890s: Bad-tempered competition over hosting rights for the World's Fair led disgruntled reporters in rival cities to further entrench the term X, mocking what they saw as lofty claims and bluster.\nJust identify X and Y (8+2 pts).",
+  "answer_text": "X = Windy City\nY = Chicago",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Identify the person running out to play for Scunthorpe United",
+  "answer_text": "Ian Botham",
+  "has_media": true,
+  "extraction_confidence": "medium"
+ },
+ {
+  "question_text": "The Battle of Attu in May 1943 is one of the more unusual engagements in the Pacific Theatre of World War II. Japanese forces had captured the islands of Attu and Kiska in the X chain in June 1942, establishing garrisons on both islands and subsequently deporting Attu's indigenous inhabitants to Japan.\nAmerican forces wrested back control on May 30, 1943, after a deadly encounter that saw nearly 3,000 soldiers killed and the defending Japanese garrison virtually annihilated. The battle was fought in extraordinarily hostile conditions, with disease, exposure and other non-combat causes accounting for more American casualties than enemy action. In a cruel irony, the Americans deemed returning the residents to Attu too expensive and forced them to settle elsewhere.\nAttu has been recorded as having the second-highest casualty rate among battles in the Pacific Theatre, surpassed only by Iwo Jima. It was also the only land battle of the Second World War fought on incorporated territory of Y, and arguably the deadliest military engagement ever fought in the state of Z.\nIdentify X, Y and Z (4+3+3).",
+  "answer_text": "X = Aleutian Islands\nY = United States\nZ = Alaska",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "The November 25, 2026 Women's Big Bash League (WBBL) game between the Melbourne Renegades and Brisbane Heat witnessed one of the most bizarre incidents in cricket.\nFollowing Georgia Wareham's dismissal, X walked out to bat but failed to get ready to face her first delivery within the allotted 75 seconds. This triggered a penalty under WBBL rules designed to curb time-wasting. Notably, X wasn't declared time out or given disciplinary penalties, but looked on as Heat bowler Sarah Glenn executed the actual penalty, which sent her back to the pavilion. The scorecard recorded her dismissal as b Glenn 0(1).\nThis incident is arguably the only such instance in cricket. Who is X? What exactly happened? (3+7)",
+  "answer_text": "X = Deandra Dottin\nBatter being bowled without facing a single ball.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "During his imprisonment in Nazi concentration camps, the mathematician Jakow Trachtenberg devised an ingenious system of rapid mental arithmetic, which subsequently came to bear his name. The Trachtenberg system is taught to students across the world and is considered particularly helpful to children with learning difficulties.\nSome of us might recognize the surname Trachtenberg from the 2010 Hindi film X, in which Oscar-winning actor Y plays Perci Trachtenberg, a celebrated British mathematician who invites Amitabh Bachchan's character to Cambridge. The shared surname is possibly a deliberate tribute to Jakow Trachtenberg.\nThe latter recounts how his discovery of a potentially groundbreaking theory concerning probability and randomness led him and his students to test it by playing Indian card games in the gambling dens of Mumbai, with increasingly disastrous consequences. His conversations with Trachtenberg provide the narrative framework for much of the film.\nIdentify the movie X and actor Y (7+3).",
+  "answer_text": "X = Teen Patti\nY = Ben Kingsley",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "On 14 January 1933, during the infamous Bodyline series, Australian captain Bill Woodfull was struck near the heart by a delivery from Harold Larwood. When the visiting team's manager subsequently entered the dressing room to enquire after his well-being, Woodfull delivered a stinging rebuke that would become one of cricket's most celebrated observations on sportsmanship.\nAlmost exactly 75 years later, following another highly acrimonious and ill-tempered Test match at Sydney, the visiting captain X made an uncannily similar observation. His choice of pithy phraseology was widely understood as a deliberate allusion to Woodfull's famous remark. The choice of words was a pointed signal to the hosts, intended to emphasize their own dereliction of sportsmanship and fairness. Identify X. What is the iconic phrase? (3+7 pts).",
+  "answer_text": "X = Anil Kumble\n\"Only one team was playing in the spirit of the game, that's all I can say.\"",
+  "has_media": false,
+  "extraction_confidence": "high"
+ }
+]
