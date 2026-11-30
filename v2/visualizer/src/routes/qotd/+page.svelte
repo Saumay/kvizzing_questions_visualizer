@@ -321,7 +321,10 @@
 
     <!-- Coming up — one click on a day signs you up (or cancels, if it's already you) -->
     <div class="space-y-3">
-      <h2 class="text-sm font-semibold text-[#8A8072] dark:text-[#A89D8A]">Coming up</h2>
+      <div class="flex items-baseline gap-2">
+        <h2 class="text-sm font-semibold text-[#8A8072] dark:text-[#A89D8A]">Coming up</h2>
+        <span class="text-xs text-[#A8974A] dark:text-[#C9B27B]">Click a day to sign up to host (or cancel if it's already you)</span>
+      </div>
       <div class="grid grid-cols-7 gap-3">
         {#each laterDates as date}
           {@const hosts = hostsFor(date)}
