@@ -376,6 +376,17 @@
         "Harsh"
       ],
       "winner": "Nikhil"
+    },
+    {
+      "round": 35,
+      "quizmaster": "Akshay",
+      "participants": [
+        "Nikhil",
+        "Abhishek C",
+        "Saumay",
+        "Prabhakar S"
+      ],
+      "winner": "Nikhil"
     }
   ]
 }
