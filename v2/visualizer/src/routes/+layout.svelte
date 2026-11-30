@@ -1443,6 +1443,7 @@
             Contribute on GitHub
           </a>
         </div>
+        <div class="text-[11px] text-primary-200 mt-1">© 2026 Saumay Khandelwal. All rights reserved.</div>
       </div>
     </footer>
   </div>
