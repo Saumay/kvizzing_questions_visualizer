@@ -11,6 +11,7 @@
   import EmptyState from '$lib/components/EmptyState.svelte';
   import ConnectBadge from '$lib/components/ConnectBadge.svelte';
   import SearchableSelect from '$lib/components/SearchableSelect.svelte';
+  import SessionsSubnav from '$lib/components/SessionsSubnav.svelte';
   import { supabase } from '$lib/supabase';
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
@@ -202,6 +203,8 @@
 </script>
 
 <div class="space-y-6">
+  <SessionsSubnav active="sessions" />
+
   <!-- Search + filters -->
   <div class="space-y-3">
     <!-- Search + toggle -->

@@ -9,6 +9,7 @@
   import EmptyState from '$lib/components/EmptyState.svelte';
   import ActivityHeatmap from '$lib/components/ActivityHeatmap.svelte';
   import TopicDonutChart from '$lib/components/TopicDonutChart.svelte';
+  import { QOTD_RE, qotdNumber } from '$lib/utils/qotd';
 
   let { data } = $props();
   const store = getContext<QuestionStore>('store');
@@ -18,7 +19,7 @@
   const member = $derived(data.member);
   const isMe = $derived(usernameCtx?.value === member.username);
 
-  let tab = $state<'asked' | 'solved' | 'liked' | 'sessions'>('asked');
+  let tab = $state<'asked' | 'solved' | 'liked' | 'sessions' | 'qotd'>('asked');
   let selectedDate = $state<string | null>(null);
   let selectedTopic = $state<string | null>(null);
   let listEl: HTMLDivElement | undefined = $state();
@@ -63,6 +64,11 @@
     return s.quiz_type === 'connect' ? `${s.quizmaster}'s Connect Quiz` : (s.theme ?? s.summary ?? `${s.quizmaster}'s Quiz`);
   }
 
+  const qotdSessions = $derived(
+    hostedSessions.filter(s => QOTD_RE.test(s.theme ?? '') || QOTD_RE.test(s.summary ?? ''))
+  );
+  const shownQotd = $derived(selectedDate ? qotdSessions.filter(s => s.date === selectedDate) : qotdSessions);
+
   const shown = $derived.by(() => {
     if (tab === 'liked') return likedQuestions;
     if (tab === 'sessions') return [];
@@ -73,14 +79,14 @@
   });
   const shownSessions = $derived(selectedDate ? hostedSessions.filter(s => s.date === selectedDate) : hostedSessions);
 
-  function jumpToDate(forTab: 'asked' | 'solved' | 'sessions', dateKey: string) {
+  function jumpToDate(forTab: 'asked' | 'solved' | 'sessions' | 'qotd', dateKey: string) {
     tab = forTab;
     selectedTopic = null;
     selectedDate = dateKey;
     listEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function jumpToTab(forTab: 'asked' | 'solved' | 'sessions') {
+  function jumpToTab(forTab: 'asked' | 'solved' | 'sessions' | 'qotd') {
     tab = forTab;
     selectedDate = null;
     selectedTopic = null;
@@ -140,7 +146,7 @@
 
     <!-- Stat chips. Attempts and Avg solve time are aggregate stats with no
          single filtered list to jump to, so they stay plain (non-clickable). -->
-    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-5">
+    <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 mt-5">
       <button type="button" onclick={() => jumpToTab('asked')} class="bg-gray-50 dark:bg-gray-800/60 rounded-xl px-3 py-2.5 text-center hover:bg-gray-100 dark:hover:bg-gray-700/60 transition-colors">
         <p class="text-lg font-bold text-gray-900 dark:text-white">{askedQuestions.length}</p>
         <p class="text-[10px] text-gray-400 mt-0.5">Asked</p>
@@ -156,6 +162,10 @@
       <button type="button" onclick={() => jumpToTab('sessions')} class="bg-gray-50 dark:bg-gray-800/60 rounded-xl px-3 py-2.5 text-center hover:bg-gray-100 dark:hover:bg-gray-700/60 transition-colors">
         <p class="text-lg font-bold text-gray-900 dark:text-white">{hostedSessions.length}</p>
         <p class="text-[10px] text-gray-400 mt-0.5">Sessions hosted</p>
+      </button>
+      <button type="button" onclick={() => jumpToTab('qotd')} class="bg-gray-50 dark:bg-gray-800/60 rounded-xl px-3 py-2.5 text-center hover:bg-gray-100 dark:hover:bg-gray-700/60 transition-colors">
+        <p class="text-lg font-bold text-gray-900 dark:text-white">{qotdSessions.length}</p>
+        <p class="text-[10px] text-gray-400 mt-0.5">QOTDs hosted</p>
       </button>
       <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl px-3 py-2.5 text-center col-span-2 sm:col-span-1">
         <p class="text-lg font-bold text-gray-900 dark:text-white">{formatTime(member.avg_solve_time_seconds)}</p>
@@ -214,6 +224,12 @@
           : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700'}"
       >Quiz Sessions ({hostedSessions.length})</button>
       <button
+        onclick={() => tab = 'qotd'}
+        class="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors {tab === 'qotd'
+          ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
+          : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700'}"
+      >QOTD ({qotdSessions.length})</button>
+      <button
         onclick={() => tab = 'liked'}
         class="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors {tab === 'liked'
           ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
@@ -253,6 +269,26 @@
               <div class="flex-1 min-w-0">
                 <p class="text-sm font-medium text-gray-900 dark:text-white truncate">{sessionTitle(session)}</p>
                 <p class="text-xs text-gray-400">{session.question_count} questions{session.is_live ? ' · ⭐ Live quiz' : ''}</p>
+              </div>
+            </a>
+          {/each}
+        </div>
+      {/if}
+    {:else if tab === 'qotd'}
+      {#if shownQotd.length === 0}
+        <EmptyState message={selectedDate ? 'No QOTD on this date' : 'No QOTDs hosted yet'} />
+      {:else}
+        <div class="space-y-2">
+          {#each shownQotd as session (session.id)}
+            {@const num = qotdNumber(session.theme ?? session.summary ?? '')}
+            <a
+              href="/?dateFrom={session.date}&dateTo={session.date}"
+              class="flex items-center gap-3 bg-ui-card border border-stone-200/80 dark:border-zinc-600/80 rounded-xl px-4 py-3 shadow-sm hover:border-primary-300 hover:shadow-md transition-all"
+            >
+              <span class="text-xs text-gray-400 w-24 flex-shrink-0">{formatDateTz(session.date, tzCtx?.value ?? 'Europe/London')}</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium text-gray-900 dark:text-white truncate">{num ? `QOTD #${num}` : (session.theme ?? session.summary ?? 'QOTD')}</p>
+                <p class="text-xs text-gray-400">{session.question_count} questions</p>
               </div>
             </a>
           {/each}
