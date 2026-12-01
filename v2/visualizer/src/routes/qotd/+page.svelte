@@ -141,13 +141,6 @@
   // margin — 56 vs. the #2 host's 10). Computed rather than hardcoded so it
   // keeps tracking reality as the leaderboard shifts.
   const defaultHost = $derived(hostLeaderboard[0]?.host ?? null);
-  const topHostCount = $derived(hostLeaderboard[0]?.count ?? 0);
-
-  const tabs = [
-    { id: 'history', label: 'Rounds' },
-    { id: 'hosts', label: 'Hosts' },
-  ] as const;
-  let activeTab = $state<(typeof tabs)[number]['id']>('history');
 
   // ── Hosting signups (qotd_signups table: date + username, no cap per date) ──
   let signups = $state<{ date: string; username: string }[]>([]);
@@ -180,8 +173,6 @@
     }
     return dates;
   });
-  const nextDate = $derived(upcomingDates[0]);
-
   function hostsFor(date: string): string[] { return signupsByDate.get(date) ?? []; }
   function amSignedUpFor(date: string): boolean {
     return !!usernameCtx?.value && hostsFor(date).includes(usernameCtx.value);
@@ -221,10 +212,6 @@
   }
   const calGrid = $derived(buildCalGrid(calYear, calMonth));
 
-  const nextHosts = $derived(hostsFor(nextDate));
-  const nextSignedUp = $derived(amSignedUpFor(nextDate));
-  const openInNext14 = $derived(upcomingDates.filter(d => hostsFor(d).length === 0).length);
-
   const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   function weekdayAbbr(dateStr: string): string {
     const [y, m, d] = dateStr.split('-').map(Number);
@@ -233,11 +220,6 @@
   function dayNum(dateStr: string): number {
     return Number(dateStr.split('-')[2]);
   }
-  const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  function monthAbbr(dateStr: string): string {
-    return MONTHS_SHORT[Number(dateStr.split('-')[1]) - 1];
-  }
-
   async function toggleSignup(date: string) {
     const user = usernameCtx?.value || '';
     if (!user) { if (loginPromptCtx) loginPromptCtx.value = true; return; }
@@ -275,57 +257,41 @@
       <p class="text-sm text-[#8A8072] dark:text-[#A89D8A] mt-2 max-w-md mx-auto">Sign up to run QOTD on an upcoming date — multiple people can take the same day.</p>
     </div>
 
-    <!-- Next-up hero, Gauntlet "reigning champion" style -->
-    <div class="max-w-xl mx-auto rounded-2xl border-2 border-[#A8740F]/25 bg-white dark:bg-[#2B251D] p-6 sm:p-8 text-center shadow-sm">
-      <p class="text-xs font-bold text-[#A8740F] uppercase tracking-[0.2em]">Next up</p>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1D1B17] dark:text-[#F3EDE2] mt-1">{formatDate(nextDate)}</h2>
-      {#if nextHosts.length > 0}
-        <div class="flex items-center justify-center flex-wrap gap-2 mt-3">
-          {#each nextHosts as host}
-            <a href="/member/{encodeURIComponent(host)}" class="flex items-center gap-1.5 bg-[#A8740F]/10 hover:bg-[#A8740F]/20 rounded-full pl-1 pr-2.5 py-1 transition-colors">
-              <MemberAvatar username={host} size="xs" />
-              <span class="text-xs font-medium text-[#1D1B17] dark:text-[#F3EDE2]">{host}</span>
-            </a>
-          {/each}
-        </div>
-      {:else}
-        <p class="text-sm text-[#8A8072] dark:text-[#A89D8A] mt-2">
-          No one's signed up{#if defaultHost}&nbsp;— defaults to <a href="/member/{encodeURIComponent(defaultHost)}" class="font-semibold text-[#1D1B17] dark:text-[#F3EDE2] hover:text-[#A8740F] underline decoration-[#A8740F]/40 underline-offset-2">{defaultHost}</a>{/if}
-        </p>
-      {/if}
-      <button
-        onclick={() => toggleSignup(nextDate)}
-        class="mt-5 px-6 py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-sm
-          {nextSignedUp ? 'bg-[#A8740F]/10 text-[#A8740F] hover:bg-[#A8740F]/20' : 'bg-[#A8740F] text-white hover:bg-[#8F620C]'}"
-      >
-        {nextSignedUp ? "Cancel my signup" : "I'll host this one"}
-      </button>
-
-      <!-- Stat row -->
-      <div class="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-[#E7E1D4] dark:border-[#3C3326]">
-        <div>
-          <p class="text-xl font-extrabold text-[#A8740F] truncate" title={defaultHost ?? ''}>{topHostCount}</p>
-          <p class="text-[10px] font-semibold uppercase tracking-wide text-[#8A8072] dark:text-[#A89D8A] mt-0.5">{defaultHost ? `${defaultHost.split(' ')[0]}'s rounds` : 'Top host'}</p>
-        </div>
-        <div>
-          <p class="text-xl font-extrabold text-[#A8740F]">{openInNext14}</p>
-          <p class="text-[10px] font-semibold uppercase tracking-wide text-[#8A8072] dark:text-[#A89D8A] mt-0.5">Open, next 14d</p>
-        </div>
+    <!-- Next-up strip: the next 7 days at a glance, each tile its own sign-up control -->
+    <div class="max-w-xl mx-auto rounded-2xl border-2 border-[#A8740F]/25 bg-white dark:bg-[#2B251D] p-6 sm:p-8 shadow-sm">
+      <p class="text-xs font-bold text-[#A8740F] uppercase tracking-[0.2em] text-center">Next up</p>
+      <div class="grid grid-cols-7 gap-1.5 mt-4">
+        {#each upcomingDates.slice(0, 7) as date}
+          {@const hosts = hostsFor(date)}
+          {@const isMine = amSignedUpFor(date)}
+          <button
+            onclick={() => toggleSignup(date)}
+            title={hosts.length > 0 ? `Hosting: ${hosts.join(', ')}` : defaultHost ? `Defaults to ${defaultHost}` : 'No one signed up yet'}
+            class="flex flex-col items-center justify-center gap-0.5 min-h-[76px] rounded-lg text-sm transition-all px-1 py-1.5 group cursor-pointer
+              {isMine ? 'bg-[#A8740F] text-white font-semibold hover:bg-[#8F620C] hover:shadow-md hover:-translate-y-0.5'
+                : 'bg-[#A8740F]/15 border border-[#A8740F]/40 text-[#A8740F] font-semibold hover:bg-[#A8740F]/25 hover:border-[#A8740F]/70 hover:shadow-md hover:-translate-y-0.5'}"
+          >
+            <span class="text-[10px] font-semibold uppercase tracking-wide {isMine ? 'text-white/70' : 'text-[#A8740F]/70'}">{weekdayAbbr(date)}</span>
+            <span class="text-sm font-bold leading-none {isMine ? '' : 'text-[#1D1B17] dark:text-[#F3EDE2]'}">{dayNum(date)}</span>
+            <div class="flex items-center justify-center mt-0.5">
+              {#if hosts.length > 0}
+                {#each hosts.slice(0, 2) as host, i}
+                  <div class="rounded-full {i > 0 ? '-ml-2' : ''} ring-2 {isMine ? 'ring-[#A8740F]' : 'ring-white dark:ring-[#2B251D]'}">
+                    <MemberAvatar username={host} size="xs" />
+                  </div>
+                {/each}
+                {#if hosts.length > 2}
+                  <div class="-ml-2 ring-2 {isMine ? 'ring-[#A8740F]' : 'ring-white dark:ring-[#2B251D]'} w-5 h-5 rounded-full bg-[#8A8072] text-white text-[9px] font-bold flex items-center justify-center flex-shrink-0">+{hosts.length - 2}</div>
+                {/if}
+              {:else}
+                <div class="w-5 h-5 rounded-full bg-[#A8740F] text-white shadow-sm flex items-center justify-center text-xs leading-none font-bold transition-transform group-hover:scale-125">+</div>
+              {/if}
+            </div>
+          </button>
+        {/each}
       </div>
     </div>
 
-    <div class="flex gap-1 bg-white dark:bg-[#2B251D] border border-[#E7E1D4] dark:border-[#3C3326] p-1 rounded-xl w-fit">
-      {#each tabs as tab}
-        <button
-          onclick={() => activeTab = tab.id}
-          class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors {activeTab === tab.id ? 'bg-[#A8740F] text-white shadow-sm' : 'text-[#8A8072] dark:text-[#A89D8A] hover:text-[#1D1B17] dark:hover:text-[#F3EDE2]'}"
-        >
-          {tab.label}
-        </button>
-      {/each}
-    </div>
-
-    {#if activeTab === 'history'}
     <div class="space-y-3">
       <div class="flex items-baseline gap-2">
         <h2 class="text-sm font-semibold text-[#8A8072] dark:text-[#A89D8A]">Past rounds ({pastQotd.length})</h2>
@@ -418,30 +384,5 @@
         </div>
       {/if}
     </div>
-
-    {:else if activeTab === 'hosts'}
-    <div class="space-y-3">
-      <h2 class="text-sm font-semibold text-[#8A8072] dark:text-[#A89D8A]">Most rounds hosted</h2>
-      {#if hostLeaderboard.length === 0}
-        <EmptyState message="No hosts yet" />
-      {:else}
-        <div class="max-w-md bg-white dark:bg-[#2B251D] rounded-xl border border-[#E7E1D4] dark:border-[#3C3326] shadow-sm divide-y divide-[#E7E1D4] dark:divide-[#3C3326] overflow-hidden">
-          {#each hostLeaderboard as row, i}
-            <a
-              href="/member/{encodeURIComponent(row.host)}"
-              class="px-4 py-2.5 flex items-center justify-between hover:bg-[#A8740F]/5 transition-colors"
-            >
-              <div class="flex items-center gap-2.5">
-                <span class="text-xs font-bold w-5 text-center {i === 0 ? 'text-[#A8740F]' : i === 1 ? 'text-[#8A8072]' : i === 2 ? 'text-[#A8740F]/60' : 'text-[#C9BFA8]'}">{i + 1}</span>
-                <MemberAvatar username={row.host} size="sm" />
-                <span class="text-sm font-medium text-[#1D1B17] dark:text-[#F3EDE2]">{row.host}</span>
-              </div>
-              <span class="text-xs font-semibold text-[#A8740F]">{row.count} round{row.count !== 1 ? 's' : ''}</span>
-            </a>
-          {/each}
-        </div>
-      {/if}
-    </div>
-    {/if}
   </div>
 </div>
