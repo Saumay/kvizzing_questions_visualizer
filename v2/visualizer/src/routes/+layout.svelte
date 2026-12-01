@@ -514,7 +514,7 @@
   // doesn't need a new state var each time.
   let openNavMenu = $state<string | null>(null);
 
-  type NavChild = { href: string; label: string; external?: boolean };
+  type NavChild = { href: string; label: string; external?: boolean; special?: boolean };
   type NavLink = { href: string; label: string; external?: boolean; children?: NavChild[] };
   const navLinks: NavLink[] = [
     { href: '/', label: 'Feed' },
@@ -529,8 +529,9 @@
       href: '/decks', label: 'Live Sessions',
       children: [
         { href: '/decks', label: 'Live Sessions' },
-        { href: 'https://kvizzing-gauntlet.web.app/', label: 'Gauntlet', external: true },
-        { href: 'https://kvest-2026.web.app/index.html', label: 'KVest', external: true },
+        { href: '/qotd', label: 'QOTD', special: true },
+        { href: 'https://kvizzing-gauntlet.web.app/', label: 'Gauntlet', external: true, special: true },
+        { href: 'https://kvest-2026.web.app/index.html', label: 'KVest', external: true, special: true },
       ],
     },
     { href: '/duplicate-check', label: 'Check Duplicates' },
@@ -736,9 +737,11 @@
                         target={child.external ? '_blank' : undefined}
                         rel={child.external ? 'noopener' : undefined}
                         onclick={() => openNavMenu = null}
-                        class="block px-3 py-2 rounded-lg text-sm font-medium transition-colors {!child.external && isActive(child.href, $page.url.pathname)
-                          ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
-                          : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
+                        class="block px-3 py-2 rounded-lg text-sm font-medium transition-colors {child.special
+                          ? 'text-[#A8740F] font-semibold hover:bg-[#A8740F]/10 dark:text-[#C9A84C] dark:hover:bg-[#A8740F]/10'
+                          : !child.external && isActive(child.href, $page.url.pathname)
+                            ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
+                            : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'}"
                       >{child.label}{child.external ? ' ↗' : ''}</a>
                     {/each}
                   </div>
@@ -1032,9 +1035,11 @@
                 href={child.href}
                 target={child.external ? '_blank' : undefined}
                 rel={child.external ? 'noopener' : undefined}
-                class="block ml-4 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors {!child.external && isActive(child.href, $page.url.pathname)
-                  ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
-                  : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700'}"
+                class="block ml-4 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors {child.special
+                  ? 'text-[#A8740F] font-semibold hover:bg-[#A8740F]/10 dark:text-[#C9A84C] dark:hover:bg-[#A8740F]/10'
+                  : !child.external && isActive(child.href, $page.url.pathname)
+                    ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400'
+                    : 'text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700'}"
                 onclick={() => mobileMenuOpen = false}
               >{child.label}{child.external ? ' ↗' : ''}</a>
             {/each}
