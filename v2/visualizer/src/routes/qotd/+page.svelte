@@ -376,11 +376,11 @@
                   : isUpcoming
                     ? (upcomingHosts.length > 0 ? `Hosting: ${upcomingHosts.join(', ')}` : defaultHost ? `Defaults to ${defaultHost}` : 'No one signed up yet')
                     : undefined}
-                class="flex flex-col items-center justify-center gap-0.5 min-h-[76px] rounded-lg text-sm transition-colors px-1 py-1.5
+                class="flex flex-col items-center justify-center gap-0.5 min-h-[76px] rounded-lg text-sm transition-all px-1 py-1.5 group
                   {!cell.inMonth ? 'opacity-20' : ''}
                   {round ? 'bg-[#A8740F] text-white font-semibold hover:bg-[#8F620C] cursor-pointer'
-                    : mine ? 'bg-[#A8740F] text-white font-semibold hover:bg-[#8F620C] cursor-pointer'
-                    : isUpcoming ? 'bg-[#A8740F]/15 border border-[#A8740F]/40 text-[#A8740F] font-semibold cursor-pointer hover:bg-[#A8740F]/25'
+                    : mine ? 'bg-[#A8740F] text-white font-semibold hover:bg-[#8F620C] cursor-pointer hover:shadow-md hover:-translate-y-0.5'
+                    : isUpcoming ? 'bg-[#A8740F]/15 border border-[#A8740F]/40 text-[#A8740F] font-semibold cursor-pointer hover:bg-[#A8740F]/25 hover:border-[#A8740F]/70 hover:shadow-md hover:-translate-y-0.5'
                     : 'text-[#8A8072] dark:text-[#A89D8A]'}"
               >
                 <span class="text-xs {round || mine ? 'text-white/80' : isUpcoming ? 'text-[#A8740F]/70' : ''}">{cell.day}</span>
@@ -403,13 +403,13 @@
                         </div>
                       {/if}
                     {:else}
-                      <div class="w-5 h-5 rounded-full border border-dashed border-[#A8740F]/50 flex items-center justify-center text-[11px] leading-none text-[#A8740F]/60">+</div>
+                      <div class="w-5 h-5 rounded-full bg-[#A8740F] text-white shadow-sm flex items-center justify-center text-xs leading-none font-bold transition-transform group-hover:scale-125">+</div>
                     {/if}
                   </div>
                   {#if upcomingHosts.length === 1}
                     <span class="text-[10px] font-medium truncate max-w-full {mine ? 'text-white' : ''}">{upcomingHosts[0].split(' ')[0]}</span>
                   {:else if upcomingHosts.length === 0}
-                    <span class="text-[10px] font-medium text-[#8A8072] dark:text-[#A89D8A]">Open</span>
+                    <span class="text-[10px] font-semibold text-[#A8740F]">Sign up</span>
                   {/if}
                 {/if}
               </svelte:element>
