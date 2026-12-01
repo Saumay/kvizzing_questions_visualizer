@@ -13,6 +13,8 @@
   import MaraudersAuth from '$lib/components/MaraudersAuth.svelte';
   import LoginPromptModal from '$lib/components/LoginPromptModal.svelte';
   import { getSession, getMemberLinks } from '$lib/auth';
+  import { firebaseAuth } from '$lib/firebase';
+  import { supabaseFirebase } from '$lib/supabaseFirebase';
 
   let { children, data } = $props();
 
@@ -103,6 +105,31 @@
         hasValidSession = true;
       }
     }
+    // Shared-login (Firebase) identities never have a native `supabase` session
+    // - that's the whole point of the shared-login cutover - so the check above
+    // always misses them and this guard would otherwise bounce them straight
+    // back to /login forever, even right after /login just confirmed them.
+    if (!hasValidSession && localStorage.getItem('kvizzing_shared_login') === '1') {
+      await firebaseAuth.authStateReady();
+      const fbUser = firebaseAuth.currentUser;
+      if (fbUser) {
+        const links = await getMemberLinks(fbUser.uid, supabaseFirebase);
+        if (links.length > 0) {
+          const p = links.find(l => l.is_primary) ?? links[0];
+          username.value = p.username;
+          currentReviewer = p.username;
+          myUsernames.value = links.map(l => l.username);
+          localStorage.setItem('kvizzing-reviewer-name', p.username);
+          localStorage.setItem('kvizzing_google_linked', 'true');
+          googleLinked = true;
+          loadFlaggedIds(p.username);
+          loadLikes(p.username);
+          loadSavedIds(p.username);
+          hasValidSession = true;
+        }
+      }
+    }
+
     sessionChecked = true;
     if (!hasValidSession && $page.url.pathname !== '/login') {
       goto('/login');
