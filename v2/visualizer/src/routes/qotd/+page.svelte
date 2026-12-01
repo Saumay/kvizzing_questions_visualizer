@@ -144,7 +144,7 @@
   const topHostCount = $derived(hostLeaderboard[0]?.count ?? 0);
 
   const tabs = [
-    { id: 'history', label: 'Past rounds' },
+    { id: 'history', label: 'Rounds' },
     { id: 'hosts', label: 'Hosts' },
   ] as const;
   let activeTab = $state<(typeof tabs)[number]['id']>('history');
@@ -302,11 +302,7 @@
       </button>
 
       <!-- Stat row -->
-      <div class="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-[#E7E1D4] dark:border-[#3C3326]">
-        <div>
-          <p class="text-xl font-extrabold text-[#A8740F]">{pastQotd.length}</p>
-          <p class="text-[10px] font-semibold uppercase tracking-wide text-[#8A8072] dark:text-[#A89D8A] mt-0.5">Total rounds</p>
-        </div>
+      <div class="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-[#E7E1D4] dark:border-[#3C3326]">
         <div>
           <p class="text-xl font-extrabold text-[#A8740F] truncate" title={defaultHost ?? ''}>{topHostCount}</p>
           <p class="text-[10px] font-semibold uppercase tracking-wide text-[#8A8072] dark:text-[#A89D8A] mt-0.5">{defaultHost ? `${defaultHost.split(' ')[0]}'s rounds` : 'Top host'}</p>
@@ -370,9 +366,6 @@
               {@const isUpcoming = !round && upcomingDates.includes(cell.dateStr)}
               {@const upcomingHosts = isUpcoming ? hostsFor(cell.dateStr) : []}
               {@const mine = isUpcoming && amSignedUpFor(cell.dateStr)}
-              {@const upcomingNames = isUpcoming
-                ? (upcomingHosts.length > 0 ? upcomingHosts.map(h => h.split(' ')[0]).join(', ') : (defaultHost ? defaultHost.split(' ')[0] : 'Open'))
-                : null}
               <svelte:element
                 this={round ? 'a' : isUpcoming ? 'button' : 'div'}
                 href={round ? qotdDateHref(round) : undefined}
@@ -397,7 +390,27 @@
                     <span class="text-[10px] font-normal text-white/90 truncate max-w-full">{round.host}</span>
                   {/if}
                 {:else if isUpcoming}
-                  <span class="text-[10px] font-medium truncate max-w-full {mine ? 'text-white' : ''}">{upcomingNames}</span>
+                  <div class="flex items-center justify-center">
+                    {#if upcomingHosts.length > 0}
+                      {#each upcomingHosts.slice(0, 3) as host, i}
+                        <div class="rounded-full {i > 0 ? '-ml-2' : ''} ring-2 {mine ? 'ring-[#A8740F]' : 'ring-[#F6F4EF] dark:ring-[#211D17]'}">
+                          <MemberAvatar username={host} size="xs" />
+                        </div>
+                      {/each}
+                      {#if upcomingHosts.length > 3}
+                        <div class="-ml-2 ring-2 {mine ? 'ring-[#A8740F]' : 'ring-[#F6F4EF] dark:ring-[#211D17]'} w-5 h-5 rounded-full bg-[#8A8072] text-white text-[9px] font-bold flex items-center justify-center flex-shrink-0">
+                          +{upcomingHosts.length - 3}
+                        </div>
+                      {/if}
+                    {:else}
+                      <div class="w-5 h-5 rounded-full border border-dashed border-[#A8740F]/50 flex items-center justify-center text-[11px] leading-none text-[#A8740F]/60">+</div>
+                    {/if}
+                  </div>
+                  {#if upcomingHosts.length === 1}
+                    <span class="text-[10px] font-medium truncate max-w-full {mine ? 'text-white' : ''}">{upcomingHosts[0].split(' ')[0]}</span>
+                  {:else if upcomingHosts.length === 0}
+                    <span class="text-[10px] font-medium text-[#8A8072] dark:text-[#A89D8A]">Open</span>
+                  {/if}
                 {/if}
               </svelte:element>
             {/each}
