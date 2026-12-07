@@ -1,0 +1,98 @@
+[
+ {
+  "question_text": "This word X was coined by Y, today regarded as one of antiquity's most influential philosophers, who'd been banished from his home city over a coin-debasement scandal tied to his banker father, leaving him with no city-state to call his own, a condition ancient Greeks considered deeply shameful; asked ever after where he was from, he welded two Greek roots together and replied with what's usually translated as \"citizen of the universe,\" turning his statelessness into a badge of honour.\n\nYears later, sunbathing outside Corinth, he was visited by a very famous and influential visitor who offered to grant him any wish; his reply survives as one of history's most quoted comebacks.\n\nY and that influential visitor are claimed by ancient sources, though doubted by modern historians, to have died on the exact same day.\n\nIdentify X (5 pts), the word itself, and Y (5 pts), the philosopher.",
+  "answer_text": "X: Cosmopolitan Y: Diogenes. Famously said \"Stand out of my light\" to Alexander",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "A large structure named Stan has stood outside the original building of the company's campus for roughly two decades, inherited from the company that occupied that building before the current owner moved in.\n\nX, a software program at that company, gave that thing a second life, shipping quietly in September 2014, buried inside what looked like an ordinary visual redesign. Its first version was itself a failure, running so badly on older phones that one of its three creators had to rewrite it from scratch before it worked everywhere.\n\nFittingly, the program that failed at its own debut now appears only after something else has failed, more than 270 million times a month.\n\nIdentify X (10 pts), the program.",
+  "answer_text": "X: Chrome's Dino Game. Built in 2014 by Google. Program gets triggered whenever Internet connection fails",
+  "has_media": false,
+  "extraction_confidence": "medium"
+ },
+ {
+  "question_text": "A Mughal emperor is said to have tested a young prince at court, barely a teenager (accounts put him at eleven or fifteen), and been impressed enough by his quick reply to grant him a new honorific on the spot, though the exact words are disputed and some accounts tie the title instead to storming a Maratha fort a couple of years later.\n\nThe word granted implied the prince was rated a quarter better than ordinary men. It became hereditary in his family, and he later went on to found a famous planned city that still bears his name.\n\nIdentify the prince X (10 pts).",
+  "answer_text": "X: Sawai Y: Sawai Jai Singh II. That Mughal emperor was Aurangzeb. \"Sawai\" literally means one and a quarter. Jai Singh II went on to found Jaipur; the title stayed hereditary in his family.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "X was born in Italy in 1979. His first professional race came at the 1996 Malaysian Grand Prix, when he was just 17 years old.\n\nIn early 2006, he tested Ferrari's new Formula One car at the Circuit Ricardo Tormo, near Valencia. He crashed into the gravel on day one. By day two, he posted the ninth-fastest time of the fifteen drivers on track that day, a showing that made headlines all over the world.\n\nThe Ferrari seat never materialized, but he still went on to close out an immensely successful racing career in 2021. He is widely considered one of the greatest of all time, though a younger rival, Y, has since claimed more world titles than he ever did.\n\nIdentify X (5 pts), and Y (5 pts).",
+  "answer_text": "X: Valentino Rossi Y: Marc Márquez",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "This exact steel spoon went viral on Indian 'X' (formerly Twitter) in March 2024, with hundreds of people confirming they owned the same one. Unofficially crowned 'The National Spoon of India', everyone recognised it, almost nobody had a receipt and no one knew where it came from.\n\nTheories ranged from jam jars to tea packets, but the most concrete theory: it was a free kitchen utensil, bundled with the purchase of an everyday item used in a completely different part of the house.\n\nThat item's maker built decades of advertising around a single promise: looking younger than you are. Fittingly, both the spoon and that campaign have aged remarkably well.\n\nIdentify this household brand (10 pts).",
+  "answer_text": "Santoor (by Wipro)",
+  "has_media": true,
+  "extraction_confidence": "medium"
+ },
+ {
+  "question_text": "In the early 1970s, Miami feminist Roxcy Bolton, a founding member of the National Organization for Women, spent years publicly pressuring a federal agency over a very specific naming convention it had followed without exception since 1953. She wanted it changed, and suggested, among other ideas, naming them instead after US senators, \"who delight in having things named after them.\"\n\nThe agency finally relented in 1978, ending a streak that had run unbroken for 25 years. Starting the very next year, the names began alternating between men and women for the first time.\n\nIdentify X (10 pts): what, exactly, was being named this way, year after year, since 1953.",
+  "answer_text": "X: Hurricanes, named only after women. 1953-1978, no exceptions. Ended after Roxcy Bolton and NOW's campaign; alternating names began in 1979.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In the winter of 1846-47, a group of pioneers trekking from Illinois to California got trapped by early snowfall in the Sierra Nevada, just short of a lake near today's Lake Tahoe, and resorted to cannibalism to survive, one of the most notorious tragedies of American westward migration.\n\nBack in the Illinois town the group had set out from, one of its organisers had a close friend, a small-town lawyer X he'd once helped through bankruptcy and fought beside in the Black Hawk War. That friend is said to have seriously considered joining the wagon train Y himself, before his wife talked him out of it. The claim rests only on family recollection decades later, not documented proof.\n\nDecades later, Hollywood would envision him as a slayer of the undead; had he boarded that wagon train, the roles might have been reversed.\n\nIdentify X (5 pts), the man, and Y (5 pts), the infamous wagon train he nearly joined.",
+  "answer_text": "X: Abraham Lincoln Y: The Donner Party",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "After a unit fled or mutinied, soldiers in the Roman army would once draw lots: exactly one in ten, chosen at random, was clubbed or stoned to death by the other nine mates from his own cohort, deliberately sparing the remaining ninety percent as a lesson.\n\nThat one-in-ten tally gave English a word still common today, though usage has steadily stretched past its literal fraction.\n\nIdentify X (10 pts), the word this ritual gave to English.",
+  "answer_text": "Decimate. From Latin decimus (\"tenth\"): a Roman discipline ritual culling 10% of a unit, now routinely used for 100% destruction.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Every summer, the small Croatian island of Vis hosts a tournament run by a club named after Captain Hoste, who held the island throughout the Napoleonic Wars, specifically to harass a nearby coastline that France had just seized in 1809.\n\nIn 1811, Napoleon sent a much larger fleet to retake the island itself. Heavily outnumbered, Captain Hoste met them in a pitched battle, sinking the enemy flagship in what's counted as one of the most lopsided naval victories of the entire war.\n\nBetween battles, his crew passed the boring hours at anchor playing X, a habit that faded once they left the island, only to be revived two centuries later by a local who found one of his old letters, a mystery that stumped him until he traced it back to the club. It's now Croatia's oldest such club, one of only three in the country, drawing teams from across Europe to the island every summer.\n\nIdentify X (10 pts).",
+  "answer_text": "X: Cricket",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In the mid-2000s, Afghanistan's biggest private broadcaster, TOLO TV, dubbed a series, if unofficially, remembered as the most-watched show in the country's television history.\n\nEvening prayer timings at some local mosques reportedly got pushed back so viewers would not miss an episode, and in one often-retold but unverified story, car thieves stripping a vehicle for parts in Mazar-i-Sharif scrawled \"Thanks, _____\" on it mid-heist, naming the show's lead character.\n\nIdentify X (10 pts), the actress.",
+  "answer_text": "X: Smriti Irani",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "A Wikipedia page lists 93 of these, in a sorted order. Here are few of them. What is this Wikipedia page about (10 pts)?\n\n1. Wembley, UK — 1891\n2. Harbin, China\n3. Tokyo, Japan\nXXXXXXXX, XXXXXX — 1889\n4. Nagoya, Japan — 1954\n5. New Brighton, UK — 1900\n6. Las Vegas, USA\n7. Ismaning, Germany\n8. Berlin, Germany — 1926\n9. Macau — 2016\n10. Shenzhen, China — 1993\n11. Hangzhou, China\n12. Mason, Ohio, USA\n13. Doswell, Virginia, USA\n14. Lyon, France — 1892-94\n15. Lahore, Pakistan — 2014\n16. Karachi, Pakistan — 2020\n17. Guatemala City, Guatemala — 1935\n18. Osaka, Japan\n19. Prague, Czechia — 1891\n23. Sydney, Australia — 1939\n25. Copenhagen, Denmark — 1905\n35. Madrid, Spain — 2010\n39. Samarkand, Uzbekistan\n43. Paris, Texas, USA — 1993\n44. Paris, Tennessee, USA — 1993\n45. Kyiv, Ukraine — 2015\n49. Brussels, Belgium\n52. Kota, India\n54. Brisbane, Australia\n60. Montmartre, Canada — 2009\n63. Paris, Michigan, USA\n64. Santos Dumont, Brazil — 2001\n69. Baku, Azerbaijan\n70. Dubai, UAE\n75. Paris, Arkansas, USA\n76. Guadalajara, Mexico\n80. Beijing, China\n82. Santa Clara, Cuba — 1895\n93. Bussières, France",
+  "answer_text": "The Eiffel Tower & Its Replicas. #4 is the real one in Paris",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In Grand Theft Auto: Vice City, a drug baron named Ricardo Diaz owns a mansion on an artificial island so faithfully modelled on one particular movie set that its entrance hall is nearly a straight copy, just with the film's two curling staircases compressed into a single central one, and without the ornamental fountain that greeted visitors on screen.\n\nIts exterior belongs to a Roman-revival estate built in 1906 outside Santa Barbara — the same building wrongly rumored to be a Miami museum, standing in for a tropical compound thousands of kilometres away.\n\nIdentify X (10 pts): the film.",
+  "answer_text": "X: Scarface (1983). Tony Montana's mansion, rebuilt almost wall-for-wall as Ricardo Diaz's estate on Starfish Island in GTA Vice City.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "The internet is divided over the two versions of this jingle.\n\nName the song (7 pts), and sing both the versions (3 pts).",
+  "answer_text": "The Alphabet Song. Version A: ABCDEFG HIJKLMNOP QRS TUV WX Y and Z. Version B: ABCDEFG HIJKLMN OPQ RST UVW XYZ",
+  "has_media": true,
+  "extraction_confidence": "medium"
+ },
+ {
+  "question_text": "The year: 1913.\n\nConnect (10 pts).\n\n• Joseph Stalin\n• Leon Trotsky\n• Josip Broz Tito\n• Sigmund Freud\n• ___________",
+  "answer_text": "Vienna, 1913: Adolf Hitler. Stalin, Trotsky, Tito, Hitler, Freud, Franz Joseph, and Archduke Franz Ferdinand were all living there that year.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Picture a race with no finish line: just a fixed loop, run once every hour, on the hour, until only one runner is still moving, no distance cap, no clock to beat, just outlast everyone else.\n\nAt loop 82 of one such race in Germany this August, with 158 of the field already eliminated, the eventual winner radioed back to base camp: \"I didn't come for 158 souls. I came for all 159. And you can count on that!\"\n\nHe went on to outlast every one of them, including one rival who matched him loop for loop deep into day four, before that rival's body gave up at loop 93.\n\nSaid aloud, that rival's nickname is indistinguishable from the metric used in a sport that's in a sense the exact opposite of running.\n\nIdentify X (5 pts), that rival's nickname, and Y (5 pts), the name of the race.",
+  "answer_text": "X: Ello Y: Last Soul Ultra. Ayyoub “Ello” El Osrouti stopped at yard 93 with an Achilles injury; Mark Dowdle completed yard 94 alone to win, at the Last Soul Ultra in Fürstenau, Germany, August 2026.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In Old English, this word denoted several distinct things at once: coarsely milled grain ground for food, an unpalatable gruel made from it, and separately, the sedimentary lees and dregs that settled out after brewing a batch of ale, three seemingly unrelated senses all tracing back to a single Germanic root meaning nothing more exotic than \"to grind.\"\n\nCenturies later, that exact spelling was seized on for something with no culinary connection whatsoever: a thin, water-based paste that doesn't harden by simply drying out in the air, the way one might assume, but instead through a genuine chemical reaction called hydration, in which calcium silicates present in the powder react with water molecules to form a dense, interlocking gel known as calcium silicate hydrate, the very substance responsible for the material's eventual strength.\n\nIdentify X (10 pts): the paste described above.",
+  "answer_text": "X: Grout",
+  "has_media": false,
+  "extraction_confidence": "high"
+ }
+]
