@@ -34,5 +34,23 @@
     "size_bytes": 192616936,
     "discovered_at": "2026-11-23",
     "reason": "261115_Gauntlet 33_QM Vats folder; likely new Gauntlet round 33 (no slides in Drive yet). Not added: Microsoft-365 connector offers only file read/list and no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!sbf51361685c44ba5a68782afaccc9565",
+    "name": "GMT20261114-152925_Recording.transcript.vtt",
+    "url": "",
+    "size_bytes": 67591,
+    "discovered_at": "2026-12-07",
+    "reason": "Transcript for the 2026-11-14 KVest 2026 Quarter-final 1 session; belongs with the already-pending mp4 from the same folder. Not added: Microsoft-365 connector has no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s02e5bfbdd4a34f2f9f9ab81f6d536d55",
+    "name": "GMT20261115-154516_Recording.transcript.vtt",
+    "url": "",
+    "size_bytes": 94131,
+    "discovered_at": "2026-12-07",
+    "reason": "Transcript for the 2026-11-15 Gauntlet 33 session; belongs with the already-pending mp4 from the same folder. Not added: Microsoft-365 connector has no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
   }
 ]
