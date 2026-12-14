@@ -1,0 +1,104 @@
+[
+ {
+  "question_text": "Stadio Giuseppe Meazza in X is better known by the name of the district that it is located in. It hosts two rival clubs, who bought it from their city in 2025 with plans to replace it. The stadium is called “La Scala of ________.”\n\nIn February, the stadium hosted the opening ceremony for the Y. For the first time two cauldrons were lit, one at the Arco della Pace (see picture) in X and another in a small town 400 kilometers away by road.\n\nID X (4 points) and Y (6 points).",
+  "answer_text": "X=Milano; Y=2026 Winter Olympics at Milan and Cortina d’Ampezzo. Milan and Cortina are the farthest cities to co-host a single Winter Olympics. The opening ceremony took place at San Siro",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Iain A is a historian and curator at the National Science and Media Museum in Bradford, England. On January 26, he unveiled a plaque (see picture) on the wall of Bar Italia, a café at 22 Frith Street in London’s Soho district.\n\nA room above the café will hold a permanent exhibit about a public demonstration that his grandfather John A gave in the attic exactly 100 years earlier. It was the first public demonstration of B.\n\nID A (7 points) and B (3 points).",
+  "answer_text": "A=Logie Baird; B=television. Scottish inventor John Logie Baird demonstrated a mechanical television technology in 1926. The picture is the first known photograph of a moving TV image. Philo Farnsworth achieved all-electronic television the next year in San Francisco",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "X starred in a handful of films in the late 1970s but did not achieve stardom. As television was taking off in India, he made his debut with Vikram aur Betaal playing the legendary king. It was his next TV role that made him a household name. His female co-star parlayed that popularity into a Lok Sabha seat with the BJP in 1991, but X stopped at campaigning for an INC candidate, despite talk of both parties wanting him as a candidate. X eventually jumped into the political fray in 2021.\n\nX returned to prominence in 2026.\n\nID X.",
+  "answer_text": "X=Arun Govil. He played Dasharatha in Ramayana, a character who is 60,000 years older than the character he played 38 years ago. People are still touching Govil’s feet wherever he goes, like in this video at an airport: https://x.com/sumitamisra/status/1575869900434051072",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "On February 1, X and Y walked out for a final, each chasing a record against the clock.\n\nX had been stuck on the same number for more than two years, level with a player who last won one in 1973. One more would make the record X’s alone. X had won this particular title more often than anyone and was now 38.\n\nY needed this title to complete a collection. The record Y wanted had stood since 1938, and this was the last chance at it: by the time the event came around again, Y would be too old.\n\nX started incredibly strong. Y then came back from behind and capitalized on X’s errors to take the title. X then crossed over with a proud smile, gave Y a warm hug and went on to say to Y: “what you’ve been doing, the best words to describe it is historic, legendary.”\n\nID X (4 points) and Y (6 points).",
+  "answer_text": "X=Novak Djokovic; Y=Carlos Alcaraz. Alcaraz won the Australian Open final 2–6, 6–2, 6–3, 7–5",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Hirsz Mojżesz Wonsal was born in a Jewish family in Poland in 1881 and he was the oldest of 11 siblings. His family moved to Baltimore when he was eight. He changed his name to Harry and opened a bicycle shop at 18. He sold it five years later to join his siblings Abe and Sam in a new line of business. In April 1923, they formally incorporated A.\n\nA century on, A announced a deal to merge with Netflix. Then B, run by David C and bankrolled by his father Larry C, came back with a hostile bid partly financed by the sovereign wealth funds of Saudi Arabia, Qatar, and Abu Dhabi. The Trump administration threatened to block Netflix and pressured A to take the offer from B. Netflix dropped out in February. Later Pete Hegseth, unhappy with CNN’s coverage of the illegal war in Iran, said: “The sooner David C takes over that network, the better.”\n\nThe merger of A and B, the biggest media deal in decades, was completed in October.\n\nID A (6 points) and B (4 points). No points for C.",
+  "answer_text": "A=Warner Bros. (Discovery); B=Paramount Skydance; C=Ellison. CNN and Fox News are now both owned by oligarchs who have strong ties with Donald Trump",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "The time displayed on the clock tower in this town is closer to the local time than on any other clock tower in the country. The town is home to a Shakti Peeth, one of over 50 scattered around the Indian subcontinent. The town is best known for its hand-knotted carpets (see picture), and as the home of a fictional character named after those carpets.\n\nThat character reached the big screen in 2026 with a movie that grossed more than ₹100 crore ($10.5 million) in its opening weekend.\n\nID the town.",
+  "answer_text": "Mirzapur. This was the first web series turned into a Hindi feature film. The film has grossed ₹260 crore ($27.4 million)",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In 2026, an Irish actress won the Academy Award for Best Actress in a Leading Role for the first time, for the character Agnes in X. The film is an adaptation of X, a historical fiction novel by Maggie O’Farrell. Agnes is a fiercely intuitive woman with a deep bond with nature, and a devoted mother to her three kids.\n\nIn the story, X, the 11-year-old son of Agnes, suddenly dies in 1596 CE during an epidemic of bubonic plague. Her husband Y, mostly away in London in successful pursuit of his career aspirations, goes on to write a tragic work with a title very similar to X.\n\nID X (7 points) and Y (3 points).",
+  "answer_text": "X=Hamnet; Y=William Shakespeare. Anne Hathaway is referred to as Agnes in her father’s will, and the novel and the movie use that given name for her",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "The country X occupies less than 0.02% of the world’s land area. But more than 1% of the world’s Ys live in X, including some three thousand in the protected Vjosa-Narta lagoon. In mid-2026, a $1.6 billion (₹15,200 crore) resort development plan by Affinity Partners, a Miami investment fund, near that lagoon set off nightly protests in the capital.\n\nProtesters carrying cardboard and inflatable Ys turned the fight to protect the lagoon into a movement against Prime Minister Edi Rama, and the press called it the Y Revolution.\n\nID X (7 points) and Y (3 points).",
+  "answer_text": "X=Albania; Y=flamingo. Affinity Partners is owned by Jared Kushner. Ivanka Trump spoke about this project on a podcast this summer, fueling the protests",
+  "has_media": true,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "A’s performance in the 1990 FIFA World Cup in Italy was a harbinger of the potential of African football. In the tournament’s opening match at the San Siro, it beat defending champions Maradona’s Argentina and then went on to top Group B. A made history by becoming the first African team to reach the quarterfinals. Just three other African nations have done that since.\n\nA’s 2026 FIFA World Cup dreams were shattered by B. Of their two CAF Group D matches, A won the first 4-1, while B won the second 1-0. But A was held to a draw four times, while B only drew two of its ten games and won the group (see picture) and the World Cup spot.\n\nWhen it qualified, B was the smallest country among 2026 qualifiers until that point.\n\nID A (4 points) and B (6 points).",
+  "answer_text": "A=Cameroon; B=Cabo Verde. Cabo Verde (flag shown in picture) advanced to the knockout stage in their very first World Cup",
+  "has_media": true,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Connect:\n\n- Armenia\n- Colombia\n- Hungary\n- Israel\n- Japan\n\nand to a lesser extent:\n\n- Brazil\n- Costa Rica\n\nBoth lists are complete for 2026.",
+  "answer_text": "Countries outside the US where Donald Trump endorsed a candidate (in dark green) or supported a candidate (light green) in a 2026 election. The candidates Trump backed won the elections in Armenia, Colombia, Costa Rica, and Japan. The candidates Trump backed lost the elections in Brazil, Hungary, and Israel",
+  "has_media": true,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Diageo obtained control of X by 2016, a process that it had begun in 2013. After 17 years of uninspiring performance, X delivered great numbers in 2025. Diageo then announced a “strategic review” in November 2025, signaling intent to sell the business at a high point.\n\nIn March 2026, Diageo officially declared that it was a “non-core business” and sold X for ₹16,660 crore ($1.75 billion) to a consortium including the private-equity firm Blackstone. The announcement came hours after competitor Y was sold for $1.63 billion (₹15,485 crore). In a strange coincidence, a former “non-performing” employee of Y became the new Chairman of X after the acquisition.\n\nThe timing was perfect for the new owners as well. X put up great numbers again in 2026 and outperformed all its rivals.\n\nID X. No points for Y.",
+  "answer_text": "X=Royal Challengers Bengaluru; Y=Rajasthan Royals. Aryaman Birla was acquired by RR in 2018 for ₹30 lakh ($47,000) in the IPL auction but did not feature in any matches; he is now the Chairman of RCB",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "The founder of X kept a small private apartment above the fire station on Main Street, and a lamp in its window is still left lit in his memory.\n\nIn February 2020, after 15 years as CEO of X, Z handed the job to Bob Chapek, the head of its Y division, weeks before the pandemic shutdowns. Chapek’s tenure was choppy, with major lawsuits, a public fight with a state governor over a “Don’t Say Gay” law, and mounting losses. In late 2022 the Board of Directors fired Chapek and brought Z back.\n\nIn March 2026, Z handed his CEO job to Josh D’Amaro, again the head of its Y division now called X Experiences. D’Amaro had started in the same facility where the founder had kept his small apartment, and he had risen through the ranks to become CEO.\n\nID X (4 points) and Y (6 points). No points for Z.",
+  "answer_text": "X=The Walt Disney Company; Y=Parks; Z=Bob Iger. Disney opposed a “Don’t Say Gay” law passed by Republicans in Florida, and was targeted by Ron DeSantis for punishment",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "ΦX174 was first isolated in 1935 from samples collected in Paris sewers. It is a single-stranded DNA virus that infects A. In 1977 it became the first DNA genome ever sequenced. In 2003, it was made in vitro from scratch.\n\nA is a rod-shaped unicellular organism commonly found in the lower intestine of warm-blooded organisms. Some strains of A help their hosts, while others are pathogenic. Antibiotics are used to treat such infections. Because ΦX174 eats A, it is known as a B and it has potential medical uses.\n\nThis August, Science reported that scientists had given the ΦX174 genome to Evo, an AI model trained on DNA. Evo wrote lots of new versions; the team built ~300 of them, and 16 came to life and killed A. It was the first time AI had designed a complete, working genome. And we may get a viable alternative to antibiotics.\n\nID A (4 points) and B (6 points).",
+  "answer_text": "A=Escherichia coli; B=coliphage or bacteriophage or phage. ΦX174 was isolated in Félix d'Hérelle's lab in Paris; d'Hérelle co-discovered phages and pioneered phage therapy. A mix of the AI-designed phages stopped E. coli strains that the original ΦX174 couldn’t kill",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "On October 30, 2026, the Capital Circus of Budapest premiered a show called “A: Two Hours from Eternity.” It billed the show as “a journey through the borderlands between life and death, remembrance and letting go, and the very nature of time.” The show’s director Laszlo Magacs said to Reuters: “I think A was the first influencer in the world.”\n\nA was born in Budapest. His father moved the family to Wisconsin to work as a rabbi. When A was 16, he read the autobiography of Jean-Eugène Robert-______. He started his professional career the next year. He met his wife three years later and the couple worked together for the rest of A’s life.\n\nID A.",
+  "answer_text": "A=Harry Houdini. He was born Erik Weisz and called himself Houdini after Jean-Eugène Robert-Houdin. He died on Halloween October 31 in 1926, which is why the Budapest Circus ran the special show this year",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In 2025, @TheDemocrats tweeted this after Donald Trump announced the X. Trump billed it as “an unprecedented four-day athletic event featuring the greatest high school athletes, one young man and one young woman from each state and territory.” The event would be held in Washington DC as part of his Y initiative. Y was a special-purpose public-private partnership he created. The name Y has two parts: a quintessentially American word and a number.\n\nThe X, named using a term Trump supporters appropriated, were held this August in Geneva, Ohio (population: 5,924). The one-hour highlight program at prime-time on ABC got lower ratings than every other network, as well as the usual ABC show at that slot.\n\nID X (7 points) and Y (3 points).\n\n[Image: tweet from @TheDemocrats: \"And so it was decreed that, each year, the various districts of Panem would offer up, in tribute, one young man and woman to fight to the death in a pageant of honor, courage and sacrifice.\" (The Hunger Games, 2012)]",
+  "answer_text": "X=Patriot Games; Y=Freedom 250. Freedom 250 was the organization that ran the celebrations for the 250th anniversary of the Declaration of Independence. Celebrations included a UFC fight, a state fair, an IndyCar street race in DC, and of course the Patriot Games",
+  "has_media": true,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In April after the closure of the Strait of Hormuz, Thai petroleum refiner Bangchak ran a new program called “X to Y: 2 for 1.” Under this program, the company encouraged consumers to bring in two liters of used Z to exchange for one liter of regular-grade diesel or petrol, redeemable immediately at specific petrol stations. They imposed a maximum limit of 20 liters of Z per person.\n\nThe company already had a program called “X to Y” to develop a sustainable fuel for a specific transportation use case. The Hormuz crisis made the problem more urgent, and the company launched the 2-for-1 swap to accelerate the program.\n\nX and Y are both simple English words and they rhyme.\n\nID X (5 points), Y (3 points), and Z (2 points).",
+  "answer_text": "X=fry; Y=fly; Z=cooking oil. Bangchak’s “Fry to Fly” program produces Sustainable Aviation Fuel from used cooking oil",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Tiebreaker: Who tweeted this in 2026?\n\n[Image: tweet with name redacted: \"Trump: Has never had a child. Has been married 3 times. Ran several businesses into the ground. Never ran a home, couldn’t make a bed to save his ass. calls people he works with dumb, losers, etc. Has never done sweat labor. Has never served on a local committee. Has no life experience.\" 5:39 PM · Feb 22, 2026]",
+  "answer_text": "Stephen King. King was satirizing a post that listed things that Alexandria Ocasio-Cortez had not done",
+  "has_media": true,
+  "extraction_confidence": "high"
+ }
+]
