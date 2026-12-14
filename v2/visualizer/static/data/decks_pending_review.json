@@ -52,5 +52,185 @@
     "size_bytes": 94131,
     "discovered_at": "2026-12-07",
     "reason": "Transcript for the 2026-11-15 Gauntlet 33 session; belongs with the already-pending mp4 from the same folder. Not added: Microsoft-365 connector has no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s30804a3c837d45c9b0a846de3a6ac8ee",
+    "name": "GMT20261212-152342_Recording_gallery_1920x1080.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF4 OneDrive file (2026-12-12). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s6f5e2b297a644f09b5d040b2eb8e0173",
+    "name": "GMT20261212-152342_Recording.m4a",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF4 OneDrive file (2026-12-12). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!scfbe1691347b49de85d582c933345542",
+    "name": "GMT20261212-152342_Recording_1920x1080.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF4 OneDrive file (2026-12-12). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s875a71359dd94633adeb6a08e06c7750",
+    "name": "GMT20261212-152342_Recording.transcript.vtt",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF4 OneDrive file (2026-12-12). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s1f47941478f84bfca574586dd843d759",
+    "name": "GMT20261120-162644_Recording_640x360.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "QOTD 250 OneDrive file (2026-11-20). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s2d1620be133348039dd0694091748d7d",
+    "name": "GMT20261120-162644_Recording_gallery_1280x720.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "QOTD 250 OneDrive file (2026-11-20). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s13e1790048c24421902ba4b3cb4ed53a",
+    "name": "GMT20261206-155037_Recording_1862x900.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF3 OneDrive file (2026-12-06). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s9a68659558cc4bc18dd74ddb6be42f76",
+    "name": "GMT20261206-155037_Recording.m4a",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF3 OneDrive file (2026-12-06). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!sc5b0bdbc9f774190baa77cda34f80252",
+    "name": "GMT20261206-155037_Recording.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF3 OneDrive file (2026-12-06). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s4282cb1cf7904b8ca7d4f0b12c11b7df",
+    "name": "GMT20261122-133158_Recording_1920x1200.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "Gauntlet 34 OneDrive file (2026-11-22). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!sef9027c9b32a46faa898f964139ea7b1",
+    "name": "GMT20261122-133158_Recording.m4a",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "Gauntlet 34 OneDrive file (2026-11-22). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s08b64ecfa86d49ccb59ea7fc9cb1d205",
+    "name": "GMT20261122-133158_Recording.transcript.vtt",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "Gauntlet 34 OneDrive file (2026-11-22). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s6400324678ed4f51a775e3fe472b2820",
+    "name": "GMT20261206-082213_Recording_1920x1130.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "Gauntlet 36 OneDrive file (2026-12-06). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s41f84bf73a504c87aa09c31fe2c0ea2e",
+    "name": "GMT20261206-082213_Recording.m4a",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "Gauntlet 36 OneDrive file (2026-12-06). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s9fb3f6da128e4d4f9252a2aa1f2ca14b",
+    "name": "GMT20261206-082213_Recording.transcript.vtt",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "Gauntlet 36 OneDrive file (2026-12-06). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s8aa2d20a374048079bcf19819931873e",
+    "name": "GMT20261206-082213_RecordingnewChat.txt",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "Gauntlet 36 OneDrive file (2026-12-06). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s40dd6d66f7ee4be785b6b121703e1f57",
+    "name": "GMT20261129-152430_Recording_gallery_1638x772.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF2 OneDrive file (2026-11-29). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s1fe08a2de47e416bb0c7e2009c2dea46",
+    "name": "GMT20261129-152430_Recording_1638x772.mp4",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF2 OneDrive file (2026-11-29). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s7e37169d024241b59a741632a351995a",
+    "name": "GMT20261129-152430_Recording.m4a",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF2 OneDrive file (2026-11-29). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s22e88dee32834b109c9aa95b3267bc90",
+    "name": "GMT20261129-152430_Recording.transcript.vtt",
+    "url": "",
+    "size_bytes": 0,
+    "discovered_at": "2026-12-14",
+    "reason": "KVest QF2 OneDrive file (2026-11-29). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
   }
 ]
