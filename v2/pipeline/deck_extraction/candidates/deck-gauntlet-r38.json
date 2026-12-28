@@ -1,0 +1,104 @@
+[
+ {
+  "question_text": "Of Arabic origin, the word X is used in places as far apart as Bengal and Poland. While in India X brings to mind both war and grassroots sports, in 2013–14 a central public square bearing the name X in Y became the epicenter of mass protests over a rejected European Union trade pact, lending its name to the revolution that toppled the country’s president.\nIdentify X and Y.",
+  "answer_text": "X = Maidan (6)   |   Y = Kyiv / Ukraine (4)\n• From Arabic/Persian maydān. Kyiv’s Maidan Nezalezhnosti gave its name to Euromaidan.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In the summer of 2019, a 21-year-old Howard University fine arts student named Jewel Ham joined the product design team of a major tech platform on a three-month internship. Asked to make a dormant legacy feature—existing since 2016 as a static web page users rarely shared—resonate with Gen Z, she stayed up until 4 a.m. to prototype an interactive, full-screen sequence built for effortless sharing.\nHer internship ended without a full-time offer. Four months later, the platform shipped an overhaul closely mirroring her mockups, turning a private retrospective into a global internet ritual known as X.\nIdentify X.",
+  "answer_text": "X = Spotify Wrapped\n• Jewel Ham shared her 2019 mockups in December 2020; Spotify called Wrapped a team effort since 2013.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Spanning playful teasing, solemn blessings, and emotional farewells across diverse communities, all belong to the song category X. In 2009, Y was adapted with lyrics by Prasoon Joshi into a hit Bollywood track.\nIdentify X and Y.\n• Tambde Rosa (Goa)\n• Oppana Pattu (Kerala)\n• Theja Tsali (Nagaland)\n• Chang Dey Ga Ru Gang (Ladakh)\n• Khanmaej Koor (Kashmir)\n• Nyuta Mangal (Uttarakhand)\n• Bagilu Tadi Banni (Karnataka)\n• Parichhavan (Bihar)\n• Y (Chhattisgarh)",
+  "answer_text": "X = Indian wedding songs (5)\nY = Sasural Genda Phool / Saas Gari Dethe Nanand (5)\n• Adapted by A.R. Rahman and Prasoon Joshi for Delhi-6 (2009).",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In linguistics, suppletion happens when a single word borrows its different forms from completely unrelated words. Around the 15th century, the everyday English verb X dropped its awkward Old English past tense—ēode—and “stole” the past tense of Y, an older verb meaning “to turn or travel” that today mostly survives in the phrase “to Y one’s way.”\nLeft without its original past tense, Y had to invent a new regular form (Yed), while the stolen word Z became one of the most common words in modern English.\nIdentify X, Y, and Z.",
+  "answer_text": "X = Go (3)   |   Y = Wend (4)   |   Z = Went (3)",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Built during the Cold War to link four western research hubs, it famously crashed right after sending just the first two letters—“LO”—of its intended first word, X. In December 1969, these four connected nodes represented the entire footprint of Y at the time.\nIdentify X and Y.",
+  "answer_text": "X = LOGIN (4)   |   Y = The Internet / ARPANET (6)",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "When French colonists introduced coffee cultivation to a newly colonized Southeast Asian territory in the mid-19th century, fresh A was practically unavailable and spoiled rapidly in the tropical heat. Settlers turned to canned sweetened B A, an 1850s preservation breakthrough whose richness neutralized the harsh bitterness of local Robusta beans to create X.\nDuring a 1946 anti-colonial war, shortages made even that substitute scarce at a historic luxury hotel, prompting bartender Nguyễn Văn Giảng to whisk Y with sugar and a splash of the remaining supply. This birthed the custard-topped cousin of X.\nIdentify A, B, X, Y.",
+  "answer_text": "A = Milk  |  B = Condensed  |  X = Vietnamese coffee\nY = Egg yolks",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Before gaining acclaim for films like Jhankaar Beats and Kahaani, writer-director X penned the lyrics to Y, a three-word catchphrase that became his widest-reaching contribution to Indian pop culture—thanks to its enduring chivalrous sporting connect.\nIdentify X and Y.",
+  "answer_text": "X = Sujoy Ghosh (5)   |   Y = Korbo Lorbo Jeetbo Re (5)\n• The Bengali anthem of the Kolkata Knight Riders (KKR), composed by Vishal–Shekhar (2008).",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "A survey carried out by UK divorce website divorce-online.co.uk in December 2009 found that 20% of divorce petitions contained the word “X”. A follow-up survey in December 2011 found that the number had alarmingly increased to 33% of all unreasonable behaviour allegations—largely citing inappropriate messages, reconnecting with old flames, and airing dirty laundry in public.\nIdentify X.",
+  "answer_text": "X = Facebook",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In 1994, Florida resident Diana Duyser preserved this half-eaten sandwich in cotton wool for a decade after spotting a famous biblical figure in the burn marks—eventually selling it on eBay for $28,000.\nA textbook case of pareidolia, it earned a punny two-word nickname. What two-word nickname did it earn?",
+  "answer_text": "Holy Toast",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Timeline of recorded firsts (all times in UTC):\nWhat unique set of milestones does this timeline document?\n• Nov 19, 1969, 13:10: Alan Bean — “...Just a D___ minute. Now they are all the way in.”\n• Nov 20, 1969: Pete Conrad — H____\n• Feb 5, 1971, 19:34: Alan Shepard — (struggling to reach a valve) S____ , B____\n• Apr 22, 1972, 02:45: John Young — “...in another 12 F______ days, I ain’t never eating anymore.”",
+  "answer_text": "The first swear words spoken on the Moon",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In 1993, two executives at a European hardware company were hunting for a warm, musical alert sound that wouldn’t trigger licensing fees. Exploiting a 70-year copyright expiration rule, they isolated four bars from Gran Vals, a 1902 solo guitar piece by Francisco Tárrega—who had died 84 years earlier. To make it feel urgent rather than resolved, they altered its final note from an E to an A. At peak, this 13-note snippet was heard roughly 20,000 times per second worldwide.\nIdentify X, the ubiquitous digital alert born from this loophole.",
+  "answer_text": "X = Nokia Tune / Ringtone",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Afghan carpet trader Zablon Simintov lived alone on Kabul’s Flower Street—even butchering his own meat with special permission from the nearest authorised person in Uzbekistan—and was hailed for over 15 years as holding a solitary national distinction. Yet after he left in September 2021, his 83-year-old distant cousin Tova Moradi was discovered still in the country, leaving for Albania a month later.\nWhat was that distinction?",
+  "answer_text": "Afghanistan’s last Jew",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In late medieval England, speakers started giving familiar birds everyday human nicknames—turning a daw into a Jackdaw, a wren into a Jenny wren, and a tit into a Tomtit.\nUnder this exact same naming trend, what two common modern bird names X and Y evolved from the older English names “redbreast” (paired with a diminutive of Robert) and “pie” (paired with a diminutive of Margaret)?\nIdentify X and Y.",
+  "answer_text": "X = Robin (5)   |   Y = Magpie (5)\n• Robin: “Rob” (Robert) + redbreast.\n• Magpie: “Mag” (Margaret) + pie.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "In October 1917, local residents accidentally unearthed this 5-foot-2 Chunar sandstone sculpture face-down in alluvial clay near Didarganj, along the banks of the Ganga. Originally worshipped by the villagers before archaeologists stepped in, this mirror-polished masterpiece now sits as the centerpiece of the Fumihiko Maki-designed institution shown alongside it, inaugurated in 2015. Where is it housed today?",
+  "answer_text": "Bihar Museum, Patna\n• Didarganj Yakshi (also known as the Chauri-Bearer).\n• Ranked #1 in Asia and #9 in the world on Worth a Journey's 2026 list.",
+  "has_media": true,
+  "extraction_confidence": "medium"
+ },
+ {
+  "question_text": "In a 2014 Asia Cup match against Sri Lanka in Fatullah, Indian bowler Bhuvneshwar Kumar joined a tiny, bizarre club by getting out for zero without facing a single legal delivery. Most players who suffer that fate are caught napping at the non-striker’s end, yet Bhuvneshwar was actually standing on strike when Ajantha Mendis got his man.\nWhat rare dismissal sent him back to the pavilion?",
+  "answer_text": "Stumped off a wide ball\n• A “diamond duck” (0 off 0 legal balls) without being run out.",
+  "has_media": false,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Cognitive scientists compare mastering this centuries-old system to executing real-time fractal geometry and advanced calculus in your head.\nInstead of moving in a straight line, practitioners navigate repeating circular loops (most famously the 16-unit one shown)—calculating rapid subdivisions on the fly, using firm palm strikes (+1) and a silent open-hand wave (0) to keep track, before always converging back on 1.\nWhat specific concept from an art form is being described?",
+  "answer_text": "Taal  (Teentaal)\n• 16-beat rhythmic cycle in Hindustani classical music divided into four sections of 4.\n• Node 1 (Sam) anchors the loop; [+1] = taali (clap); [0] = khaali (silent wave).",
+  "has_media": true,
+  "extraction_confidence": "high"
+ },
+ {
+  "question_text": "Tie-breaker: Derived from the Gujarati vanio (merchant), the word X entered English in two distinct ways during the colonial era: first in the 1600s, when Europeans at a Persian Gulf port used it for a sprawling tree under which Indian merchants had built a temple; and later, when the British in India adopted the same term for a casual piece of clothing associated with those merchants.\nWhat is X?",
+  "answer_text": "X = Banyan",
+  "has_media": false,
+  "extraction_confidence": "high"
+ }
+]
