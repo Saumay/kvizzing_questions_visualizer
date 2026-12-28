@@ -232,5 +232,77 @@
     "size_bytes": 0,
     "discovered_at": "2026-12-14",
     "reason": "KVest QF2 OneDrive file (2026-11-29). Not added to decks.json: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; webUrl needs owner sign-in. Needs a share link from the owner. Size not returned by search."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s6b96e131ba19430185d5d79c561a37d1",
+    "name": "GMT20261227-163335_Recording.m4a",
+    "url": "",
+    "size_bytes": 25758292,
+    "discovered_at": "2026-12-28",
+    "reason": "261227_Yeshu di Balle Balle_QM Bijal (2026-12-27) OneDrive file; session not in decks.json. Not added: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s19c245b4fd2c4ea194ac8931d4a59f44",
+    "name": "GMT20261227-163335_Recording.transcript.vtt",
+    "url": "",
+    "size_bytes": 56187,
+    "discovered_at": "2026-12-28",
+    "reason": "261227_Yeshu di Balle Balle_QM Bijal (2026-12-27) OneDrive file; session not in decks.json. Not added: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s120553a791934279bd26f0db3b6bdeff",
+    "name": "GMT20261227-163335_Recording_1920x1050.mp4",
+    "url": "",
+    "size_bytes": 103657952,
+    "discovered_at": "2026-12-28",
+    "reason": "261227_Yeshu di Balle Balle_QM Bijal (2026-12-27) OneDrive file; session not in decks.json. Not added: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!scfda2fd0d2c448e18d26e4ee4bf82742",
+    "name": "GMT20261227-163335_RecordingnewChat.txt",
+    "url": "",
+    "size_bytes": 212,
+    "discovered_at": "2026-12-28",
+    "reason": "261227_Yeshu di Balle Balle_QM Bijal (2026-12-27) OneDrive file; session not in decks.json. Not added: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s603fd33693344ff5afcceb9c80ce5f5a",
+    "name": "GMT20261115-064451_Recording.transcript.vtt",
+    "url": "",
+    "size_bytes": 98082,
+    "discovered_at": "2026-12-28",
+    "reason": "261115_LOTR Quiz by Nikunj (2026-11-15) OneDrive file; session not in decks.json. Not added: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!sa182a8781f6847bc845713983054d93f",
+    "name": "GMT20261115-064451_Recording.m4a",
+    "url": "",
+    "size_bytes": 42961612,
+    "discovered_at": "2026-12-28",
+    "reason": "261115_LOTR Quiz by Nikunj (2026-11-15) OneDrive file; session not in decks.json. Not added: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s2bda548908084b82ac023ed0e4038442",
+    "name": "GMT20261115-064451_RecordingnewChat.txt",
+    "url": "",
+    "size_bytes": 14055,
+    "discovered_at": "2026-12-28",
+    "reason": "261115_LOTR Quiz by Nikunj (2026-11-15) OneDrive file; session not in decks.json. Not added: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
+  },
+  {
+    "source": "onedrive",
+    "id": "46AC280CA35DB7D4!s1c001583c47448bea187159ace604aff",
+    "name": "GMT20261114-152925_RecordingnewChat.txt",
+    "url": "",
+    "size_bytes": 535,
+    "discovered_at": "2026-12-28",
+    "reason": "261115_LOTR Quiz by Nikunj (2026-11-15) OneDrive file; session not in decks.json. Not added: Microsoft-365 connector offers only file read/list/search and no anonymous share-link creation, so no public redeem= link could be minted; needs a share link from the owner."
   }
 ]
